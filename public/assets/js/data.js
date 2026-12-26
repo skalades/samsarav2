@@ -36,6 +36,9 @@ const SAMSARA_CONFIG = {
     const pr = getLivePricing();
     return {
       simaksiPerPerson: pr.simaksi_fee_per_person !== undefined ? Number(pr.simaksi_fee_per_person) : 25000,
+      simaksiTektokPerPerson: pr.simaksi_tektok_fee_per_person !== undefined
+        ? Number(pr.simaksi_tektok_fee_per_person)
+        : (pr.simaksi_fee_per_person !== undefined ? Number(pr.simaksi_fee_per_person) : 25000),
       ojekPerTrip: pr.ojek_fee_per_trip !== undefined ? Number(pr.ojek_fee_per_trip) : 30000,
       ojekBasecampShare: pr.ojek_basecamp_share !== undefined ? Number(pr.ojek_basecamp_share) : 5000,
       ojekRouteName: pr.ojek_route_name || "Basecamp SAMSARA - Pos 1 (Perkebunan Warga)",

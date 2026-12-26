@@ -19,15 +19,30 @@ class TariffCalculatorService
     public function getRates(): array
     {
         $tariffs = AppSetting::getTariffs();
+        $campRate = (float) ($tariffs['simaksi_fee_per_person'] ?? (InventoryItem::where('sku', 'SRV-SIMAKSI')->value('price') ?? 25000));
+        $tektokRate = (float) ($tariffs['simaksi_tektok_fee_per_person'] ?? (InventoryItem::where('sku', 'SRV-SIMAKSI-TEKTOK')->value('price') ?? $campRate));
 
         return [
-            'simaksi_rate' => (float) ($tariffs['simaksi_fee_per_person'] ?? (InventoryItem::where('sku', 'SRV-SIMAKSI')->value('price') ?? 25000)),
+            'simaksi_rate' => $campRate,
+            'simaksi_tektok_rate' => $tektokRate,
             'ojek_rate' => (float) ($tariffs['ojek_fee_per_trip'] ?? (InventoryItem::where('sku', 'SRV-OJEK')->value('price') ?? 30000)),
             'motorcycle_rate' => (float) ($tariffs['parking_motor_fee'] ?? (InventoryItem::where('sku', 'PRK-MOTOR')->value('price') ?? 10000)),
             'car_rate' => (float) ($tariffs['parking_car_fee'] ?? (InventoryItem::where('sku', 'PRK-MOBIL')->value('price') ?? 25000)),
             'trash_deposit_enabled' => (bool) ($tariffs['trash_deposit_enabled'] ?? false),
             'trash_deposit_amount' => (float) ($tariffs['trash_deposit_amount'] ?? 50000),
         ];
+    }
+
+    /**
+     * Resolve per-person SIMAKSI rate by hiking category ('camp' or 'tektok').
+     */
+    public function getSimaksiRate(string $hikingCategory = 'camp', ?array $rates = null): float
+    {
+        $rates ??= $this->getRates();
+
+        return $hikingCategory === 'tektok'
+            ? (float) $rates['simaksi_tektok_rate']
+            : (float) $rates['simaksi_rate'];
     }
 
     /**
@@ -39,11 +54,14 @@ class TariffCalculatorService
         bool $hasVehicle = false,
         int $motorcycleCount = 0,
         int $carCount = 0,
-        int $uniqueCode = 0
+        int $uniqueCode = 0,
+        string $hikingCategory = 'camp'
     ): array {
         $rates = $this->getRates();
+        $category = $hikingCategory === 'tektok' ? 'tektok' : 'camp';
+        $simaksiUnitRate = $this->getSimaksiRate($category, $rates);
 
-        $simaksiFee = max(0, $totalClimbers) * $rates['simaksi_rate'];
+        $simaksiFee = max(0, $totalClimbers) * $simaksiUnitRate;
         $ojekCountClean = max(0, $ojekCount);
         $ojekFee = $ojekCountClean * $rates['ojek_rate'];
 
@@ -59,6 +77,8 @@ class TariffCalculatorService
 
         return [
             'rates' => $rates,
+            'hiking_category' => $category,
+            'simaksi_unit_rate' => $simaksiUnitRate,
             'total_climbers' => $totalClimbers,
             'simaksi_fee' => $simaksiFee,
             'ojek_count' => $ojekCountClean,

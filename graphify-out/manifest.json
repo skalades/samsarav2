@@ -48,15 +48,15 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Management/SimaksiController.php": {
-    "mtime": 1795492444.6647863,
-    "seen": 1795539336.5676224,
-    "ast_hash": "cbbbe62a59580b6b2c13b6f4763086dd",
+    "mtime": 1795790497.6314948,
+    "seen": 1798289300.1354885,
+    "ast_hash": "6ef6b10fbdacb03ea941b1634a34baed",
     "semantic_hash": ""
   },
   "app/Http/Controllers/PublicSimaksiController.php": {
-    "mtime": 1795538637.099605,
-    "seen": 1795539336.56767,
-    "ast_hash": "23c67ea98a2d43e7b65d1cb33f772511",
+    "mtime": 1798289145.2533252,
+    "seen": 1798289300.135499,
+    "ast_hash": "65deb91f8d3e0c05a4c013005e188728",
     "semantic_hash": ""
   },
   "app/Models/AuditLog.php": {
@@ -102,9 +102,9 @@
     "semantic_hash": "f1bf526702cf249820c32c4ebe022e61"
   },
   "app/Models/SimaksiRegistration.php": {
-    "mtime": 1795531488.1107001,
-    "seen": 1795539336.5678236,
-    "ast_hash": "a4ee37e4571a8984895bd20018754db5",
+    "mtime": 1795551716.9138324,
+    "seen": 1798289300.135558,
+    "ast_hash": "91abd174829b56cc998e11f89bafad54",
     "semantic_hash": ""
   },
   "app/Models/TrailCondition.php": {
@@ -150,9 +150,9 @@
     "semantic_hash": "d9f068fd195c04244a903d18ad578b34"
   },
   "app/Services/SimaksiService.php": {
-    "mtime": 1795531487.7091236,
-    "seen": 1795539336.5679495,
-    "ast_hash": "5bb37f471e0314353cb97c38d6abe5b2",
+    "mtime": 1795790660.6089654,
+    "seen": 1798289300.13561,
+    "ast_hash": "544737e7837eee1e362b233682c7cd61",
     "semantic_hash": ""
   },
   "artisan": {
@@ -324,9 +324,9 @@
     "semantic_hash": "9b992dc3bea99670e384d73d3d5f6794"
   },
   "database/seeders/SamsaraManagementSeeder.php": {
-    "mtime": 1795540121.9146287,
-    "seen": 1795540380.0923588,
-    "ast_hash": "45b4819be9529dcdfdaed18cadee316c",
+    "mtime": 1798289173.6321604,
+    "seen": 1798289300.1358042,
+    "ast_hash": "ae52cf0da8b5483dd0fa22936d369809",
     "semantic_hash": ""
   },
   "package.json": {
@@ -336,15 +336,15 @@
     "semantic_hash": "07d7440dc017382991f9a7bd0151005a"
   },
   "public/assets/js/app.js": {
-    "mtime": 1795538534.5744538,
-    "seen": 1795539336.5683458,
-    "ast_hash": "14246dde8a32169c1f14079bf42a1249",
+    "mtime": 1798289172.9848993,
+    "seen": 1798289300.1358528,
+    "ast_hash": "89e11b82cb66ebb9a439505d215c94fd",
     "semantic_hash": ""
   },
   "public/assets/js/data.js": {
-    "mtime": 1795540174.8082786,
-    "seen": 1795540380.0923917,
-    "ast_hash": "fb9f4f1de74b0060f58c973fb42aced8",
+    "mtime": 1798289172.607796,
+    "seen": 1798289300.1358578,
+    "ast_hash": "f6c6dda9a326b0a76ac44d124b3ee887",
     "semantic_hash": ""
   },
   "public/index.php": {
@@ -366,45 +366,45 @@
     "semantic_hash": "78f909acc19aea4717eddca5a87c1ba3"
   },
   "resources/views/management/audit/index.blade.php": {
-    "mtime": 1795491757.298274,
-    "seen": 1795539336.5684624,
-    "ast_hash": "ad78a11dffd357ac5e5751d265915481",
+    "mtime": 1795779852.9982648,
+    "seen": 1798289300.1359146,
+    "ast_hash": "0723637696320e999bfc3917855ba7e8",
     "semantic_hash": ""
   },
   "resources/views/management/auth/login.blade.php": {
-    "mtime": 1795492594.3172243,
-    "seen": 1795539336.5684667,
-    "ast_hash": "448bfa0347a90a3a33f2542dcfb749ef",
+    "mtime": 1795779962.3422196,
+    "seen": 1798289300.1359167,
+    "ast_hash": "9807fc0e96adead548b3d7a6d0a86a86",
     "semantic_hash": ""
   },
   "resources/views/management/gate/index.blade.php": {
-    "mtime": 1795492560.176461,
-    "seen": 1795539336.5684965,
-    "ast_hash": "ca3242dd18f683499eaf4e3977921c49",
+    "mtime": 1795550462.1801963,
+    "seen": 1798289300.1359353,
+    "ast_hash": "21cd9cd3f03bcf9bb4d062086a1bc15a",
     "semantic_hash": ""
   },
   "resources/views/management/inventory/index.blade.php": {
-    "mtime": 1795496605.5774271,
-    "seen": 1795539336.568515,
-    "ast_hash": "b57546f0a6eaa2ef33216e703ad1f811",
+    "mtime": 1795779851.5301952,
+    "seen": 1798289300.1359444,
+    "ast_hash": "103458d3d835bd126a9f976e6759730f",
     "semantic_hash": ""
   },
   "resources/views/management/layout.blade.php": {
-    "mtime": 1795502546.32982,
-    "seen": 1795539336.5685287,
-    "ast_hash": "81cdd8219d2c69c3a985f5e083c8fc70",
+    "mtime": 1795787175.0205238,
+    "seen": 1798289300.1359468,
+    "ast_hash": "edcc47d10c9add1da9bb82ec28fcce94",
     "semantic_hash": ""
   },
   "resources/views/management/pos/history.blade.php": {
-    "mtime": 1795496678.0999422,
-    "seen": 1795539336.5685544,
-    "ast_hash": "4fcb5dd7597583ece3764bf7d03d0006",
+    "mtime": 1795779806.5772736,
+    "seen": 1798289300.1359859,
+    "ast_hash": "5c97476e17ac92366ad9ff7d61c61402",
     "semantic_hash": ""
   },
   "resources/views/management/pos/index.blade.php": {
-    "mtime": 1795537915.665733,
-    "seen": 1795539336.568557,
-    "ast_hash": "330baa78f09468c366bf17ff1760768f",
+    "mtime": 1795779805.0288575,
+    "seen": 1798289300.135988,
+    "ast_hash": "96a41ca40f0b208ec36638222088fc95",
     "semantic_hash": ""
   },
   "resources/views/management/pos/receipt.blade.php": {
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "resources/views/management/quota/index.blade.php": {
-    "mtime": 1795537915.7300048,
-    "seen": 1795539336.568564,
-    "ast_hash": "697344089627d76acf11ee84de9c1b4c",
+    "mtime": 1795779850.4218624,
+    "seen": 1798289300.136003,
+    "ast_hash": "8f8050310e3b22ee22262330a1a297ce",
     "semantic_hash": ""
   },
   "resources/views/management/simaksi/index.blade.php": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "resources/views/management/simaksi/show.blade.php": {
-    "mtime": 1795496652.901996,
-    "seen": 1795539336.5685844,
-    "ast_hash": "2f489c88645bc37f6ffbf40c29908f37",
+    "mtime": 1795790499.2244718,
+    "seen": 1798289300.136026,
+    "ast_hash": "be77c27afdfd3798346d8e80df3bb59f",
     "semantic_hash": ""
   },
   "routes/console.php": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1795537259.7112973,
-    "seen": 1795539336.5686247,
-    "ast_hash": "646308f3b141ade3967260dbc0835042",
+    "mtime": 1795790495.844821,
+    "seen": 1798289300.136072,
+    "ast_hash": "a89fe6bc179ba0e14e7f3db268fbb8c0",
     "semantic_hash": ""
   },
   "tests/Feature/ExampleTest.php": {
@@ -510,15 +510,15 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Management/ReportController.php": {
-    "mtime": 1795421346.341021,
-    "seen": 1795487778.7851584,
-    "ast_hash": "14d0ec5f0dfec5fa0514917fbb592f31",
-    "semantic_hash": "14d0ec5f0dfec5fa0514917fbb592f31"
+    "mtime": 1795616137.2638252,
+    "seen": 1798289300.135486,
+    "ast_hash": "8807597f53b3b9c1549154c96a2319e0",
+    "semantic_hash": ""
   },
   "app/Http/Controllers/Management/TariffSettingController.php": {
-    "mtime": 1795540100.8680708,
-    "seen": 1795540380.0912862,
-    "ast_hash": "f25ba0ab6a124ebc89169a65fd462e54",
+    "mtime": 1798289145.6730826,
+    "seen": 1798289300.135491,
+    "ast_hash": "bbb5c24b28333c3d3481dea578d2694a",
     "semantic_hash": ""
   },
   "app/Http/Middleware/RoleMiddleware.php": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "app/Models/AppSetting.php": {
-    "mtime": 1795540202.0204258,
-    "seen": 1795540380.0913699,
-    "ast_hash": "b29d74804b386d813e51452e0a32cb03",
+    "mtime": 1798289144.6788034,
+    "seen": 1798289300.1355107,
+    "ast_hash": "88fc0a34eba1044417ba620a204f885d",
     "semantic_hash": ""
   },
   "app/Models/OjekDriver.php": {
@@ -570,15 +570,15 @@
     "semantic_hash": "56638ada2cfe03fe287a3105b0bce1a8"
   },
   "app/Services/GroupPhotoService.php": {
-    "mtime": 1795436888.566834,
-    "seen": 1795487778.7853622,
-    "ast_hash": "06d4708f0527f7d4db9fc29cd4d56217",
-    "semantic_hash": "06d4708f0527f7d4db9fc29cd4d56217"
+    "mtime": 1795825996.8935914,
+    "seen": 1798289300.1355882,
+    "ast_hash": "6ef447e67f36e10595c64eb1cfea7161",
+    "semantic_hash": ""
   },
   "app/Services/NotificationService.php": {
-    "mtime": 1795537914.363472,
-    "seen": 1795539336.5679078,
-    "ast_hash": "b7bbb3510c59bd399e4c1a440d460349",
+    "mtime": 1795551774.524351,
+    "seen": 1798289300.1355917,
+    "ast_hash": "6a13eeb9de1f9fd951f53b5787a8fca6",
     "semantic_hash": ""
   },
   "app/Services/OjekService.php": {
@@ -588,27 +588,27 @@
     "semantic_hash": "6d3ea40c0bc5e36c77d00d1a5127ae55"
   },
   "app/Services/ReportService.php": {
-    "mtime": 1795491298.3712585,
-    "seen": 1795539336.5679417,
-    "ast_hash": "1bd9a09f3291b1b9791bfe7981738d19",
+    "mtime": 1795616136.1017299,
+    "seen": 1798289300.1356037,
+    "ast_hash": "a12f7be5386c37277b57aa787d60f26f",
     "semantic_hash": ""
   },
   "app/Services/TariffCalculatorService.php": {
-    "mtime": 1795491024.443579,
-    "seen": 1795539336.567957,
-    "ast_hash": "9a410eb06aa4eb28ddd3b36bbb8015a7",
+    "mtime": 1798289144.9694412,
+    "seen": 1798289300.1356125,
+    "ast_hash": "42b500a219a8f07b89351510068f90f9",
     "semantic_hash": ""
   },
   "app/Services/TicketPdfService.php": {
-    "mtime": 1795491307.5978222,
-    "seen": 1795539336.567973,
-    "ast_hash": "34afa047a6b58d47f6fa7788a324fd0b",
+    "mtime": 1795551775.610639,
+    "seen": 1798289300.1356182,
+    "ast_hash": "b41f315fbc536d94f4f570cc072f4afd",
     "semantic_hash": ""
   },
   "app/Support/CodeGenerator.php": {
-    "mtime": 1795538054.1457388,
-    "seen": 1795539336.5680425,
-    "ast_hash": "6c0c7c52f2959b43476a7146f2b38983",
+    "mtime": 1795551685.8791535,
+    "seen": 1798289300.135653,
+    "ast_hash": "784ad0f31a4c0dfcf3f83458019dfeea",
     "semantic_hash": ""
   },
   "database/migrations/2026_11_22_023534_add_leader_ktp_path_to_simaksi_registrations_table.php": {
@@ -690,33 +690,33 @@
     "semantic_hash": ""
   },
   "resources/views/management/gate/print_climber_pass.blade.php": {
-    "mtime": 1795537948.5294154,
-    "seen": 1795539336.5685008,
-    "ast_hash": "7f47b3e4b0c308ef2ed2ac5351478a44",
+    "mtime": 1795550705.6487281,
+    "seen": 1798289300.1359375,
+    "ast_hash": "3e10b63ba60ee3efcf14988eba564d55",
     "semantic_hash": ""
   },
   "resources/views/management/gate/print_ojek_voucher.blade.php": {
-    "mtime": 1795489254.5692828,
-    "seen": 1795539336.5685058,
-    "ast_hash": "97825f6d125072b80313ef32afaa9cbe",
+    "mtime": 1795550493.0501332,
+    "seen": 1798289300.1359398,
+    "ast_hash": "e45f5e393d09918af81b15dfc22d7003",
     "semantic_hash": ""
   },
   "resources/views/management/gate/print_parking_pass.blade.php": {
-    "mtime": 1795489254.9625788,
-    "seen": 1795539336.5685103,
-    "ast_hash": "e487abf19d9424476a90e20d720b9b57",
+    "mtime": 1795550496.2644596,
+    "seen": 1798289300.1359422,
+    "ast_hash": "5bf548d05a6bc5eae3f5d8d8267d8f2a",
     "semantic_hash": ""
   },
   "resources/views/management/ojek/drivers.blade.php": {
-    "mtime": 1795491757.3214002,
-    "seen": 1795539336.5685313,
-    "ast_hash": "467f21a2f8ffd71c0eb96ea2b6128e3e",
+    "mtime": 1795779895.7709131,
+    "seen": 1798289300.1359491,
+    "ast_hash": "49877d8bb977f17a2efcfab3dbe2730e",
     "semantic_hash": ""
   },
   "resources/views/management/ojek/index.blade.php": {
-    "mtime": 1795491757.3256116,
-    "seen": 1795539336.5685334,
-    "ast_hash": "9f90c6de37e775eabcae149a6c5db193",
+    "mtime": 1795779894.7852976,
+    "seen": 1798289300.1359513,
+    "ast_hash": "b535d56fcf1849c2171cd9b24f5bb475",
     "semantic_hash": ""
   },
   "resources/views/management/ojek/print_settlement.blade.php": {
@@ -726,21 +726,21 @@
     "semantic_hash": ""
   },
   "resources/views/management/ojek/print_trip_voucher.blade.php": {
-    "mtime": 1795489255.6889613,
-    "seen": 1795539336.5685384,
-    "ast_hash": "1e56fb72e7f93031dff1d68b3d8631b8",
+    "mtime": 1795550494.7212708,
+    "seen": 1798289300.1359565,
+    "ast_hash": "0ed68906011bcc7bb627574ab6e07a21",
     "semantic_hash": ""
   },
   "resources/views/management/ojek/settlements.blade.php": {
-    "mtime": 1795491757.3286145,
-    "seen": 1795539336.5685406,
-    "ast_hash": "e75137fdd549f040f6fbed1c67845806",
+    "mtime": 1795779896.829015,
+    "seen": 1798289300.1359587,
+    "ast_hash": "f589dee9e98386d894314a72647ac80f",
     "semantic_hash": ""
   },
   "resources/views/management/pos/expenses.blade.php": {
-    "mtime": 1795496578.2835107,
-    "seen": 1795539336.568552,
-    "ast_hash": "c850ca40985da1e02e05fe7d7f945107",
+    "mtime": 1795779807.5596595,
+    "seen": 1798289300.1359835,
+    "ast_hash": "eee0e24e88f832760bfbe103a8616688",
     "semantic_hash": ""
   },
   "resources/views/management/pos/print_expense_voucher.blade.php": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "resources/views/management/reports/index.blade.php": {
-    "mtime": 1795496716.541535,
-    "seen": 1795539336.5685685,
-    "ast_hash": "0d42713317aa05b30d3ced82d1331b5d",
+    "mtime": 1795779942.2026837,
+    "seen": 1798289300.13601,
+    "ast_hash": "189586decfb0f2c74be344ce8e8622ce",
     "semantic_hash": ""
   },
   "resources/views/management/reports/print.blade.php": {
@@ -768,27 +768,27 @@
     "semantic_hash": "37a22046dbe1c1068c21fd4b9a9bc239"
   },
   "resources/views/management/settings/tariffs.blade.php": {
-    "mtime": 1795540136.5618713,
-    "seen": 1795540380.0927377,
-    "ast_hash": "7c7cd796c281af601997d941ab9c9019",
+    "mtime": 1798289171.835814,
+    "seen": 1798289300.1360183,
+    "ast_hash": "f3472f6c0309839c9ed01e586e6a9bea",
     "semantic_hash": ""
   },
   "resources/views/portal/index.blade.php": {
-    "mtime": 1795540191.5623899,
-    "seen": 1795540380.0927901,
-    "ast_hash": "d042067345cc5b25837e902b2e192bc2",
+    "mtime": 1798289172.3872707,
+    "seen": 1798289300.1360314,
+    "ast_hash": "fad48c40a4990d80338a4ab5bfe0fd2b",
     "semantic_hash": ""
   },
   "resources/views/tickets/simaksi_digital.blade.php": {
-    "mtime": 1795540241.8999646,
-    "seen": 1795540380.0928621,
-    "ast_hash": "4278225cb0fa296e0b6847e18ecfc842",
+    "mtime": 1795619524.6950374,
+    "seen": 1798289300.1360617,
+    "ast_hash": "f259fbb958678b34d28c3601277fd97a",
     "semantic_hash": ""
   },
   "resources/views/tickets/simaksi_pdf.blade.php": {
-    "mtime": 1795540249.7513118,
-    "seen": 1795540380.0928695,
-    "ast_hash": "e8403693596e6ea2dca0978ecf466ea8",
+    "mtime": 1795551038.0470595,
+    "seen": 1798289300.136064,
+    "ast_hash": "10983a694a1fe4f2008c271932c7c2d0",
     "semantic_hash": ""
   },
   "tests/Feature/CashDrawerAndOperationalExpenseTest.php": {
@@ -804,9 +804,9 @@
     "semantic_hash": "6bed761b470503946496498159f56d6b"
   },
   "tests/Feature/DigitalTicketAndPdfDownloadTest.php": {
-    "mtime": 1795492240.1192439,
-    "seen": 1795539336.5686371,
-    "ast_hash": "b2c645ab76ade4fec3149ccb367afb16",
+    "mtime": 1795551914.080058,
+    "seen": 1798289300.1360981,
+    "ast_hash": "0502cb5c626986f7acbc1c715fa4a3fb",
     "semantic_hash": ""
   },
   "tests/Feature/ManagementRouteSmokeTest.php": {
@@ -822,10 +822,10 @@
     "semantic_hash": ""
   },
   "tests/Feature/ReportAndAnalyticsTest.php": {
-    "mtime": 1795423196.6760156,
-    "seen": 1795487778.7860324,
-    "ast_hash": "91c6c5ddf4ce60d50ad939589e1b9732",
-    "semantic_hash": "91c6c5ddf4ce60d50ad939589e1b9732"
+    "mtime": 1795616138.9379997,
+    "seen": 1798289300.136126,
+    "ast_hash": "3aff5eb54af9747b55d22ec5df13f612",
+    "semantic_hash": ""
   },
   "tests/Feature/SimaksiMedicalAndKtpPurgeTest.php": {
     "mtime": 1795492819.3014045,
@@ -834,15 +834,15 @@
     "semantic_hash": ""
   },
   "tests/Feature/SimaksiProductionReadinessTest.php": {
-    "mtime": 1795492257.9252758,
-    "seen": 1795539336.5686674,
-    "ast_hash": "0cef542cc69791c7c73060412cdd2ba4",
+    "mtime": 1795551902.1940417,
+    "seen": 1798289300.1361356,
+    "ast_hash": "c60f989c8c599fc3ac40c4357a70881c",
     "semantic_hash": ""
   },
   "tests/Feature/TariffAndVehicleReservationTest.php": {
-    "mtime": 1795537359.271155,
-    "seen": 1795539336.5686696,
-    "ast_hash": "a348cc5cb2bc9a93c89b503164d1cbf4",
+    "mtime": 1798289190.3422854,
+    "seen": 1798289300.1361403,
+    "ast_hash": "f5f62327bc2ae09c537eff5e9b24d6c1",
     "semantic_hash": ""
   },
   "tests/Feature/TektokCampAndCheckpointTrackingTest.php": {
@@ -852,10 +852,10 @@
     "semantic_hash": ""
   },
   "public/robots.txt": {
-    "mtime": 1773456840.0,
-    "seen": 1795487778.7860932,
-    "ast_hash": "b6216d61c03e6ce0c9aea6ca7808f7ca",
-    "semantic_hash": "b6216d61c03e6ce0c9aea6ca7808f7ca"
+    "mtime": 1795619485.4949224,
+    "seen": 1798289300.1362195,
+    "ast_hash": "7e77a510dc3258d403270c6728b853ae",
+    "semantic_hash": ""
   },
   "app/Console/Commands/ExpireUnpaidSimaksiCommand.php": {
     "mtime": 1795537258.3743691,
@@ -936,9 +936,9 @@
     "semantic_hash": ""
   },
   "app/Services/ThermalReceiptService.php": {
-    "mtime": 1795537914.3727882,
-    "seen": 1795539336.5679634,
-    "ast_hash": "688b082a22f19c44cd9c5c3fb376dfa8",
+    "mtime": 1795550703.7995212,
+    "seen": 1798289300.135616,
+    "ast_hash": "3c9c4e749ffd16bc9c26cd0334aa1465",
     "semantic_hash": ""
   },
   "app/Services/WhatsApp/Drivers/FonnteDriver.php": {
@@ -978,9 +978,9 @@
     "semantic_hash": ""
   },
   "app/Services/WhatsApp/WhatsAppNotifier.php": {
-    "mtime": 1795531543.5168731,
-    "seen": 1795539336.5680206,
-    "ast_hash": "aa72d8cd454d7845926aff5025917d26",
+    "mtime": 1795551771.9633548,
+    "seen": 1798289300.1356428,
+    "ast_hash": "9849bf354935ebce30162ef87194d45e",
     "semantic_hash": ""
   },
   "app/Services/WhatsApp/WhatsAppResult.php": {
@@ -996,9 +996,9 @@
     "semantic_hash": ""
   },
   "app/Support/Icons.php": {
-    "mtime": 1795502508.2233138,
-    "seen": 1795539336.568051,
-    "ast_hash": "8820358c7b44778be93cb0c70ca671fc",
+    "mtime": 1795555384.69813,
+    "seen": 1798289300.1356554,
+    "ast_hash": "a03eb85e5e52464003dd792b833b4831",
     "semantic_hash": ""
   },
   "app/Support/InspectionTemplate.php": {
@@ -1020,9 +1020,9 @@
     "semantic_hash": ""
   },
   "app/Support/QrCode.php": {
-    "mtime": 1795540696.3226845,
-    "seen": 1795541003.0437317,
-    "ast_hash": "fc5de3891ad2ed086b98b95ce8d9b14a",
+    "mtime": 1795549367.286055,
+    "seen": 1798289300.1356685,
+    "ast_hash": "f6d4dc9e7cebf7a9035bf40811cb5ccb",
     "semantic_hash": ""
   },
   "app/Support/helpers.php": {
@@ -1074,21 +1074,21 @@
     "semantic_hash": ""
   },
   "public/assets/js/pwa.js": {
-    "mtime": 1795502483.062244,
-    "seen": 1795539336.5683668,
-    "ast_hash": "038283cee8e48fa7cc0ab439fd61c85d",
+    "mtime": 1795550342.0688777,
+    "seen": 1798289300.1358662,
+    "ast_hash": "6e3beca02137b5013b19a0004cd7983e",
     "semantic_hash": ""
   },
   "public/manifest.json": {
-    "mtime": 1795502358.0199378,
-    "seen": 1795539336.5683799,
-    "ast_hash": "a52dec932603d4825701ce6d9d6df960",
+    "mtime": 1795779496.4002182,
+    "seen": 1798289300.1358726,
+    "ast_hash": "ef6338dd99feed76d6b567028bcd4528",
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1795502441.4970756,
-    "seen": 1795539336.5683866,
-    "ast_hash": "4e386b39ffaf78a5d0493e5542aed935",
+    "mtime": 1795779497.1795225,
+    "seen": 1798289300.135875,
+    "ast_hash": "841a135100bb61fc4432e2186b27ddb2",
     "semantic_hash": ""
   },
   "resources/data/trail-track.json": {
@@ -1122,9 +1122,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/ui/group-row.blade.php": {
-    "mtime": 1795492594.3147912,
-    "seen": 1795539336.5684412,
-    "ast_hash": "bb5d7dfd2b624128804dc62016973237",
+    "mtime": 1795550340.1871705,
+    "seen": 1798289300.1358993,
+    "ast_hash": "d33cbb78c6a8a97bf93319c82a961b6e",
     "semantic_hash": ""
   },
   "resources/views/components/ui/icon.blade.php": {
@@ -1134,15 +1134,15 @@
     "semantic_hash": ""
   },
   "resources/views/components/ui/page-header.blade.php": {
-    "mtime": 1795491632.519538,
-    "seen": 1795539336.5684495,
-    "ast_hash": "dbc87ad7349bf74ebbfc628f4ffebc1a",
+    "mtime": 1795779539.2913709,
+    "seen": 1798289300.1359072,
+    "ast_hash": "10ad6cd7de5747cf123cb76c068f585d",
     "semantic_hash": ""
   },
   "resources/views/components/ui/stat.blade.php": {
-    "mtime": 1795491632.1605296,
-    "seen": 1795539336.5684538,
-    "ast_hash": "50878762933df1dd79e2f94825dce866",
+    "mtime": 1795779538.45117,
+    "seen": 1798289300.1359093,
+    "ast_hash": "22b45b68ebf6b9e04d25cfa0782d7e74",
     "semantic_hash": ""
   },
   "resources/views/errors/503.blade.php": {
@@ -1176,21 +1176,21 @@
     "semantic_hash": ""
   },
   "resources/views/management/gate/ascent.blade.php": {
-    "mtime": 1795495175.775462,
-    "seen": 1795539336.5684876,
-    "ast_hash": "a99d50e4295ce5453248b4098c0b43c2",
+    "mtime": 1795550463.8843658,
+    "seen": 1798289300.13593,
+    "ast_hash": "d55fd978004d3a3c8c5e6e347f55f8c4",
     "semantic_hash": ""
   },
   "resources/views/management/gate/descent.blade.php": {
-    "mtime": 1795495187.04705,
-    "seen": 1795539336.5684917,
-    "ast_hash": "0ae508e6a6854b9d89610c027853690b",
+    "mtime": 1795550464.9987981,
+    "seen": 1798289300.135933,
+    "ast_hash": "17fa9a9afbbecb59bdff7b94b9f2a4d3",
     "semantic_hash": ""
   },
   "resources/views/management/partials/head.blade.php": {
-    "mtime": 1795538322.1533306,
-    "seen": 1795539336.568543,
-    "ast_hash": "f45813db4206fac57649ca3aa8b9949a",
+    "mtime": 1795779519.5324094,
+    "seen": 1798289300.135961,
+    "ast_hash": "318fdf5e75b374d1e35abab266fd10eb",
     "semantic_hash": ""
   },
   "resources/views/management/partials/proof_modal.blade.php": {
@@ -1200,9 +1200,9 @@
     "semantic_hash": ""
   },
   "resources/views/management/partials/qr_scanner.blade.php": {
-    "mtime": 1795501601.4961858,
-    "seen": 1795539336.5685475,
-    "ast_hash": "bfb6c17435e66cd9522383f17ec3ad5b",
+    "mtime": 1795550459.441509,
+    "seen": 1798289300.1359706,
+    "ast_hash": "0a0dc7119a3b693ac5881eb8870f4f42",
     "semantic_hash": ""
   },
   "resources/views/management/partials/thermal_bt.blade.php": {
@@ -1236,21 +1236,21 @@
     "semantic_hash": ""
   },
   "resources/views/portal/partials/bottom-nav.blade.php": {
-    "mtime": 1795493119.9199142,
-    "seen": 1795539336.5685942,
-    "ast_hash": "5f30363be3e95a5f6262e1e7b662aa0b",
+    "mtime": 1795779580.7641954,
+    "seen": 1798289300.1360366,
+    "ast_hash": "25e31be2c5248b7dd2e071c6b6b66740",
     "semantic_hash": ""
   },
   "resources/views/portal/partials/header.blade.php": {
-    "mtime": 1795493119.4779093,
-    "seen": 1795539336.568597,
-    "ast_hash": "ceae08545fe8353218f83d0da61ce15f",
+    "mtime": 1795779579.9354796,
+    "seen": 1798289300.1360395,
+    "ast_hash": "d579f872cebeea73ba2684fb8e880a28",
     "semantic_hash": ""
   },
   "resources/views/portal/partials/home.blade.php": {
-    "mtime": 1795540234.3441575,
-    "seen": 1795540380.0928187,
-    "ast_hash": "8bb618ddc859141446da513b534867b4",
+    "mtime": 1798289172.075357,
+    "seen": 1798289300.1360416,
+    "ast_hash": "541a18b8315fa2727dfb735501e7b948",
     "semantic_hash": ""
   },
   "resources/views/portal/partials/location.blade.php": {
@@ -1278,9 +1278,9 @@
     "semantic_hash": ""
   },
   "resources/views/portal/partials/trail-map.blade.php": {
-    "mtime": 1795530494.7965803,
-    "seen": 1795539336.5686102,
-    "ast_hash": "aea9e65351ca5c3dea85467866d90946",
+    "mtime": 1795779584.5265915,
+    "seen": 1798289300.136057,
+    "ast_hash": "3fd4e3857f0f6a9e7f1ae2de4737cbde",
     "semantic_hash": ""
   },
   "resources/views/portal/partials/waypoints.blade.php": {
@@ -1296,33 +1296,33 @@
     "semantic_hash": ""
   },
   "tests/Feature/BasecampLocationAndQrScanValidationTest.php": {
-    "mtime": 1795505648.3441772,
-    "seen": 1795539336.5686266,
-    "ast_hash": "c93e25d454d87ce0e6c313e98fac3629",
+    "mtime": 1795551888.1509724,
+    "seen": 1798289300.1360877,
+    "ast_hash": "d1a59f4e0f8b4c96b59f3ccde1211600",
     "semantic_hash": ""
   },
   "tests/Feature/BookingAntiFraudTest.php": {
-    "mtime": 1795537462.3443484,
-    "seen": 1795539336.568629,
-    "ast_hash": "97399d05866c46560af3ab7ffb6c53b4",
+    "mtime": 1795551890.5706182,
+    "seen": 1798289300.13609,
+    "ast_hash": "0547320c71a3b2091d2e05deb8522457",
     "semantic_hash": ""
   },
   "tests/Feature/FourLevelAccessAndGateFlowTest.php": {
-    "mtime": 1795492366.1608138,
-    "seen": 1795539336.568643,
-    "ast_hash": "0054b03a1969bc5f6ba08e68e07eb34a",
+    "mtime": 1795551922.1357572,
+    "seen": 1798289300.1361032,
+    "ast_hash": "e28331d689a5b3a4c7decde8ab14c00d",
     "semantic_hash": ""
   },
   "tests/Feature/GatekeeperScannerAuditTest.php": {
-    "mtime": 1795501652.5992897,
-    "seen": 1795539336.5686455,
-    "ast_hash": "b506008f95545051b0e21d511a861724",
+    "mtime": 1795550528.6671157,
+    "seen": 1798289300.1361055,
+    "ast_hash": "01d5f4237e92b30e6040b55e713c7d80",
     "semantic_hash": ""
   },
   "tests/Feature/GoLiveHardeningTest.php": {
-    "mtime": 1795538283.1312377,
-    "seen": 1795539336.5686476,
-    "ast_hash": "d67ad326551ef2aa9242cf5bc673f547",
+    "mtime": 1795551899.002123,
+    "seen": 1798289300.1361103,
+    "ast_hash": "a4b1ce0c590a1b675acc0c362ac512f3",
     "semantic_hash": ""
   },
   "tests/Feature/IndonesianCurrencyFormattingTest.php": {
@@ -1344,15 +1344,15 @@
     "semantic_hash": ""
   },
   "tests/Feature/ThermalBluetoothPrintTest.php": {
-    "mtime": 1795489338.9812765,
-    "seen": 1795539336.568674,
-    "ast_hash": "84892159ac9e8bd5f7ad69a5faedcf0d",
+    "mtime": 1795550722.5148191,
+    "seen": 1798289300.1361454,
+    "ast_hash": "ba50c34331cf15bd15568870df3b3491",
     "semantic_hash": ""
   },
   "tests/Feature/TicketLookupOwnershipTest.php": {
-    "mtime": 1795538587.40906,
-    "seen": 1795539336.5686762,
-    "ast_hash": "eb1a0bacdc8a325e017542b318d60cde",
+    "mtime": 1795551923.729818,
+    "seen": 1798289300.1361477,
+    "ast_hash": "af9facae007734483851bf0b7f6f9c0b",
     "semantic_hash": ""
   },
   "animasi-alur-simaksi-cikuray.html": {
@@ -1437,6 +1437,1776 @@
     "mtime": 1795540616.71833,
     "seen": 1795541003.0444458,
     "ast_hash": "256a311ed2c31538cb7cfad27e90c1b0",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Management/OrderNotificationController.php": {
+    "mtime": 1795787172.1919117,
+    "seen": 1798289300.1354735,
+    "ast_hash": "e61a35e385118a91842968538da42f29",
+    "semantic_hash": ""
+  },
+  "app/Services/SeoMetadataService.php": {
+    "mtime": 1798289173.3271244,
+    "seen": 1798289300.135606,
+    "ast_hash": "8ce791d9b54df57747c70f35ebb39c92",
+    "semantic_hash": ""
+  },
+  "config/seo.php": {
+    "mtime": 1795621236.4191628,
+    "seen": 1798289300.135718,
+    "ast_hash": "efe21bae170cdaba95022aba8903b99e",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_11_25_000001_add_access_token_to_simaksi_registrations_table.php": {
+    "mtime": 1795551683.5745761,
+    "seen": 1798289300.1357987,
+    "ast_hash": "9c812f61a69cbd9870adc896b0ef1a25",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/checks/51c6e1ed-1607-4acd-a834-a574f5d6e854.json": {
+    "mtime": 1795541631.8361778,
+    "seen": 1798289300.135812,
+    "ast_hash": "5a9a976f27f410be2280d3f6ad53a0b4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/.capture-owner.json": {
+    "mtime": 1795541683.8205411,
+    "seen": 1798289300.1358144,
+    "ast_hash": "895abbf9d041a3fc806ed213a5f0ebbd",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/video-state.json": {
+    "mtime": 1795541683.830376,
+    "seen": 1798289300.1358168,
+    "ast_hash": "b98611284cd40d3323342cda867e86d4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/assets/map/route.js": {
+    "mtime": 1795541344.6814482,
+    "seen": 1798289300.1358204,
+    "ast_hash": "1a7e8482e3046e656b5ab01b7cbb746a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/assets/map/route.json": {
+    "mtime": 1795541239.241579,
+    "seen": 1798289300.1358225,
+    "ast_hash": "a76d2e698d9ecfb5436c533540c6ad4c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/hyperframes.json": {
+    "mtime": 1795541198.2123225,
+    "seen": 1798289300.135825,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/meta.json": {
+    "mtime": 1795541198.1832025,
+    "seen": 1798289300.1358273,
+    "ast_hash": "9af64a86db63ee654dd70e3da3dbd3e3",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/package.json": {
+    "mtime": 1795541198.2123225,
+    "seen": 1798289300.1358297,
+    "ast_hash": "440a31ea54b3cbd3504d67bf6be4d43c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/prep-map.mjs": {
+    "mtime": 1795541229.226711,
+    "seen": 1798289300.135832,
+    "ast_hash": "a1537f891b918ca533e4dbf43928f023",
+    "semantic_hash": ""
+  },
+  "resources/views/components/ui/modal.blade.php": {
+    "mtime": 1795779537.5270598,
+    "seen": 1798289300.1359046,
+    "ast_hash": "d742e8199f8ffcd071cd2cb987755dfe",
+    "semantic_hash": ""
+  },
+  "resources/views/management/partials/order_notifications_bell.blade.php": {
+    "mtime": 1795787176.696804,
+    "seen": 1798289300.1359634,
+    "ast_hash": "1898c96725755ea416edde808315a984",
+    "semantic_hash": ""
+  },
+  "resources/views/management/partials/order_notifications_script.blade.php": {
+    "mtime": 1795787198.971905,
+    "seen": 1798289300.1359656,
+    "ast_hash": "e06feb0ecc680c329d719903e14b9bb9",
+    "semantic_hash": ""
+  },
+  "resources/views/management/partials/thermal_compact_styles.blade.php": {
+    "mtime": 1795550492.1387315,
+    "seen": 1798289300.1359808,
+    "ast_hash": "baf60b43d7209df758b45f699119c4fb",
+    "semantic_hash": ""
+  },
+  "resources/views/portal/partials/seo-head.blade.php": {
+    "mtime": 1795619486.8682837,
+    "seen": 1798289300.1360466,
+    "ast_hash": "34a8ece29308d4bf38e259e4a18f2e58",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt/js/api.js": {
+    "mtime": 1795572674.4129512,
+    "seen": 1798289300.1360743,
+    "ast_hash": "56a17d2237a798ebaf1e990a9b4e27b2",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt/js/app.js": {
+    "mtime": 1795615345.2781148,
+    "seen": 1798289300.1360762,
+    "ast_hash": "750a6f002e2797625efca9a95bce538d",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt/js/state.js": {
+    "mtime": 1795615225.3453321,
+    "seen": 1798289300.1360786,
+    "ast_hash": "ae43d6cc77fddd0119731487f58676aa",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt/js/ui.js": {
+    "mtime": 1795615277.953797,
+    "seen": 1798289300.136081,
+    "ast_hash": "97006e962be66607e0f322dd0bc8e975",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt/server.js": {
+    "mtime": 1795572237.0879996,
+    "seen": 1798289300.1360831,
+    "ast_hash": "3b36a1dd4f2e1d975b93ad15ccb2f717",
+    "semantic_hash": ""
+  },
+  "test_report.php": {
+    "mtime": 1795615713.341141,
+    "seen": 1798289300.1360853,
+    "ast_hash": "1dae3599f7ab26cb926dc7dd4bd0d112",
+    "semantic_hash": ""
+  },
+  "tests/Feature/OrderNotificationFeedTest.php": {
+    "mtime": 1795787200.4163303,
+    "seen": 1798289300.1361208,
+    "ast_hash": "c6f9828f5092eaa60fb898298f99da42",
+    "semantic_hash": ""
+  },
+  "tests/Feature/SeoAndAiDiscoveryTest.php": {
+    "mtime": 1795621243.7849844,
+    "seen": 1798289300.1361308,
+    "ast_hash": "021e53f1331a4c3c4ade43f295f2cb24",
+    "semantic_hash": ""
+  },
+  "tests/Feature/SuperadminDeleteSimaksiTest.php": {
+    "mtime": 1795790690.3935566,
+    "seen": 1798289300.136138,
+    "ast_hash": "9aaa5a230a3a1d3c76a1dc60602b78a9",
+    "semantic_hash": ""
+  },
+  "blog.html": {
+    "mtime": 1795571604.330894,
+    "seen": 1798289300.1361759,
+    "ast_hash": "59693a4eda33ad8c2e39b2dc31eba95e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/AGENTS.md": {
+    "mtime": 1795540970.8445003,
+    "seen": 1798289300.1361816,
+    "ast_hash": "212510772c49e5ee8f9291a45aa01393",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/CLAUDE.md": {
+    "mtime": 1795540970.9287338,
+    "seen": 1798289300.136184,
+    "ast_hash": "212510772c49e5ee8f9291a45aa01393",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/SPEC.md": {
+    "mtime": 1795541343.5928915,
+    "seen": 1798289300.1361866,
+    "ast_hash": "489044403ccf35794b36d07e232811a1",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/fasil.html": {
+    "mtime": 1795541581.9290233,
+    "seen": 1798289300.136189,
+    "ast_hash": "32158eecb302f5f2bd79eaca41318005",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/hook.html": {
+    "mtime": 1795541580.7867918,
+    "seen": 1798289300.136191,
+    "ast_hash": "182f3ad1e7ff9764d608474e7a96fa6b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/map.html": {
+    "mtime": 1795541784.1103284,
+    "seen": 1798289300.136193,
+    "ast_hash": "b55781b7399ab6e3906302dba146e119",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/outro.html": {
+    "mtime": 1795541784.2091942,
+    "seen": 1798289300.1361952,
+    "ast_hash": "bfcd6465643e095872e180dbbea810a4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/phone.html": {
+    "mtime": 1795541581.1620007,
+    "seen": 1798289300.1361997,
+    "ast_hash": "36b326315bc297f44e6476abbef00396",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/route.html": {
+    "mtime": 1795541581.5264876,
+    "seen": 1798289300.136202,
+    "ast_hash": "5a0ff555a7d1ac3f0579bd81719cc247",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/rules.html": {
+    "mtime": 1795541582.3103125,
+    "seen": 1798289300.1362042,
+    "ast_hash": "298d953427aaf39965817c7c56f904be",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/compositions/sar.html": {
+    "mtime": 1795541582.695423,
+    "seen": 1798289300.1362066,
+    "ast_hash": "ad3eeaad7f39ed7754f3ac307b5ef228",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/index.html": {
+    "mtime": 1795541784.311927,
+    "seen": 1798289300.1362085,
+    "ast_hash": "9492b31d93a409a2e7a7eeb6a11091a2",
+    "semantic_hash": ""
+  },
+  "marketing/reels-hyperframes/STORYLINES.md": {
+    "mtime": 1795541030.485011,
+    "seen": 1798289300.136214,
+    "ast_hash": "cc6062bf5089bcad35fe00b37b22d86e",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt.html": {
+    "mtime": 1795615555.1134505,
+    "seen": 1798289300.1362214,
+    "ast_hash": "98768577d9d017a31dd971c7b001183f",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt/README.md": {
+    "mtime": 1795572128.8866735,
+    "seen": 1798289300.1362236,
+    "ast_hash": "a74fc8a5cf5790dd31c15acd5d72f96a",
+    "semantic_hash": ""
+  },
+  "superadmin-cbt/index.html": {
+    "mtime": 1795615414.6376264,
+    "seen": 1798289300.1362257,
+    "ast_hash": "c5039e1c7ea047fcc3ca010b7ea2a209",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/contact-sheet-1.jpg": {
+    "mtime": 1795541682.6225834,
+    "seen": 1798289300.136228,
+    "ast_hash": "65867bf7d24bfaf1759db2dbfc399b84",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/contact-sheet-2.jpg": {
+    "mtime": 1795541683.6734352,
+    "seen": 1798289300.1362302,
+    "ast_hash": "accee2fc4a671c9597a47a9ab33f4c68",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/contact-sheet-3.jpg": {
+    "mtime": 1795541683.8159215,
+    "seen": 1798289300.1362324,
+    "ast_hash": "9af7ad02294a8a59dd54e2f1e5bdc699",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-00-at-0s.png": {
+    "mtime": 1795541662.6151915,
+    "seen": 1798289300.1362348,
+    "ast_hash": "91b402ae1e02662fba3464df30ff910d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-01-at-2.5s.png": {
+    "mtime": 1795541663.265151,
+    "seen": 1798289300.136237,
+    "ast_hash": "6f365bcd2fce396e2cf2845b1edab454",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-02-at-5s.png": {
+    "mtime": 1795541664.0715692,
+    "seen": 1798289300.136239,
+    "ast_hash": "1f5702e5dc441b42daec550da428a43b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-03-at-8.8s.png": {
+    "mtime": 1795541665.0097818,
+    "seen": 1798289300.1362414,
+    "ast_hash": "2d5982d0beb0bd73decc7b0ae282e9a7",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-04-at-11s.png": {
+    "mtime": 1795541665.8525686,
+    "seen": 1798289300.1362433,
+    "ast_hash": "eae59bc12cac9efa54639468971c5778",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-05-at-14s.png": {
+    "mtime": 1795541666.6425762,
+    "seen": 1798289300.1362455,
+    "ast_hash": "8efd75e656084cf6cab71bef5815fcdc",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-06-at-18s.png": {
+    "mtime": 1795541667.5795982,
+    "seen": 1798289300.1362479,
+    "ast_hash": "e4cecb0d1b983559406356e3d76ffd33",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-07-at-22s.png": {
+    "mtime": 1795541668.4278355,
+    "seen": 1798289300.1362498,
+    "ast_hash": "718fee41c5f3993609de59c33b8cd325",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-08-at-24.5s.png": {
+    "mtime": 1795541669.3452754,
+    "seen": 1798289300.136252,
+    "ast_hash": "fd2a788e21b67dc1119df54224053281",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-09-at-27s.png": {
+    "mtime": 1795541670.2437563,
+    "seen": 1798289300.1362545,
+    "ast_hash": "a6aeac46de31a6361040fa19a282e46c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-10-at-31s.png": {
+    "mtime": 1795541670.999763,
+    "seen": 1798289300.1362565,
+    "ast_hash": "44c08c54554be44efe2c4f066934044b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-11-at-35s.png": {
+    "mtime": 1795541671.7915566,
+    "seen": 1798289300.1362588,
+    "ast_hash": "299a50ee08e400de2ac511e7cb4892ca",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-12-at-38s.png": {
+    "mtime": 1795541672.5294707,
+    "seen": 1798289300.1362612,
+    "ast_hash": "023979c85dbf82da85e3b8cf4a0d2e11",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-13-at-43s.png": {
+    "mtime": 1795541673.5525303,
+    "seen": 1798289300.1362631,
+    "ast_hash": "c6944b03ec65dbf1f48a2992986d5184",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-14-at-47s.png": {
+    "mtime": 1795541674.3694365,
+    "seen": 1798289300.1362653,
+    "ast_hash": "827e8e0c87a100df2a2b766f26f4ff5f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-15-at-50s.png": {
+    "mtime": 1795541675.0304177,
+    "seen": 1798289300.1362674,
+    "ast_hash": "a4bdff0bfd73e33c37e089afdc461cd0",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-16-at-53s.png": {
+    "mtime": 1795541675.6834204,
+    "seen": 1798289300.1362696,
+    "ast_hash": "aa60ab94de6dd14b25805ce99ec758ca",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-17-at-55.9s.png": {
+    "mtime": 1795541676.3354087,
+    "seen": 1798289300.1362722,
+    "ast_hash": "326b8132fc4e7c1f1138d6e7b89207a7",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/.hyperframes/artifacts/snapshots/4f0ac118-f134-4d58-b486-cbf41bc82c6f/frame-18-at-55.75s.png": {
+    "mtime": 1795541676.854603,
+    "seen": 1798289300.136274,
+    "ast_hash": "969dce78ede45d716aff1cc686484413",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/assets/map/plate.jpg": {
+    "mtime": 1795541239.2162335,
+    "seen": 1798289300.1362765,
+    "ast_hash": "14a51e3ac4230f0f3b5dc509fc8bb6ba",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/plate_small.jpg": {
+    "mtime": 1795541239.5391994,
+    "seen": 1798289300.1362789,
+    "ast_hash": "9b52436ff0d78825bf82b93bba99f3f5",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0000.jpg": {
+    "mtime": 1795541231.1480367,
+    "seen": 1798289300.1362808,
+    "ast_hash": "e938bdedd1d95bba1434be041cf565fa",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0001.jpg": {
+    "mtime": 1795541231.650038,
+    "seen": 1798289300.136283,
+    "ast_hash": "bd8c4cc428e81889384a5c00561020e4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0002.jpg": {
+    "mtime": 1795541231.5590894,
+    "seen": 1798289300.1362848,
+    "ast_hash": "48e675a3f27aab1259c4aa970d9fa0c5",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0003.jpg": {
+    "mtime": 1795541231.3925457,
+    "seen": 1798289300.136287,
+    "ast_hash": "144788ddf8262d231c167475e130e3d4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0004.jpg": {
+    "mtime": 1795541231.1428587,
+    "seen": 1798289300.1362894,
+    "ast_hash": "3670a3cca424067b5c59bf5cb60226cc",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0005.jpg": {
+    "mtime": 1795541231.5670552,
+    "seen": 1798289300.1362913,
+    "ast_hash": "a44921c1c5ee7161769a23a91c0859d9",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0006.jpg": {
+    "mtime": 1795541231.3925457,
+    "seen": 1798289300.1362936,
+    "ast_hash": "824ed101415f2e55f49fec3de5f2faf2",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0007.jpg": {
+    "mtime": 1795541231.5002422,
+    "seen": 1798289300.1362972,
+    "ast_hash": "4d933397b9c2a9bd7f4c8ff9932542c1",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0008.jpg": {
+    "mtime": 1795541231.8917575,
+    "seen": 1798289300.1362996,
+    "ast_hash": "e1b8cb5d0d7cda7684460c09c3d52f01",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0009.jpg": {
+    "mtime": 1795541232.225476,
+    "seen": 1798289300.1363015,
+    "ast_hash": "829c3391937065700d57d161dc0fd507",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0010.jpg": {
+    "mtime": 1795541232.1596818,
+    "seen": 1798289300.1363037,
+    "ast_hash": "864e42c1d74b34af7f9780b37310b906",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0011.jpg": {
+    "mtime": 1795541231.9583564,
+    "seen": 1798289300.1363058,
+    "ast_hash": "b22d5fc19614097fce5a3c86c55e2b65",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0012.jpg": {
+    "mtime": 1795541231.8840222,
+    "seen": 1798289300.1363082,
+    "ast_hash": "595a4d0e96dc5f9d3004287fca8701fa",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0013.jpg": {
+    "mtime": 1795541231.8927567,
+    "seen": 1798289300.136323,
+    "ast_hash": "3eae84c84090a1992ed8140aeeb6620f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0014.jpg": {
+    "mtime": 1795541231.704606,
+    "seen": 1798289300.1363254,
+    "ast_hash": "da68a744c664d06604b24ff1b309c362",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0015.jpg": {
+    "mtime": 1795541231.7767603,
+    "seen": 1798289300.1363297,
+    "ast_hash": "1915c15d0375cafd0d217046c7e9fd58",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0016.jpg": {
+    "mtime": 1795541232.278857,
+    "seen": 1798289300.1363318,
+    "ast_hash": "858539766c4c9bd817e655383273b744",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0017.jpg": {
+    "mtime": 1795541232.2746112,
+    "seen": 1798289300.1363342,
+    "ast_hash": "15105709e4bd5596c070fb7ab1489c4d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0018.jpg": {
+    "mtime": 1795541232.2673328,
+    "seen": 1798289300.136336,
+    "ast_hash": "f4240b646c049238041d7e18402b9e25",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0019.jpg": {
+    "mtime": 1795541232.2673328,
+    "seen": 1798289300.1363387,
+    "ast_hash": "f941423d15922c128d96ea48b6bf5cbe",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0020.jpg": {
+    "mtime": 1795541232.2723792,
+    "seen": 1798289300.1363406,
+    "ast_hash": "c0cf5a9f5eb19ab651d272849385ed22",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0021.jpg": {
+    "mtime": 1795541232.264706,
+    "seen": 1798289300.1363444,
+    "ast_hash": "c96d56acbfcdd92dd38be316709b7885",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0022.jpg": {
+    "mtime": 1795541232.2627354,
+    "seen": 1798289300.1363466,
+    "ast_hash": "25ad891995130f837a9a1da64139605d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0023.jpg": {
+    "mtime": 1795541232.2840517,
+    "seen": 1798289300.136349,
+    "ast_hash": "4ff22f9827fc96d0ad5a0be71239b1f4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0024.jpg": {
+    "mtime": 1795541232.3344243,
+    "seen": 1798289300.1363509,
+    "ast_hash": "0a5fc0ecd3dece7ac47f156af366dc7c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0025.jpg": {
+    "mtime": 1795541232.6764638,
+    "seen": 1798289300.1363533,
+    "ast_hash": "2c7d0f5367b4ae0167ee3b021d65bb02",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0026.jpg": {
+    "mtime": 1795541232.3541462,
+    "seen": 1798289300.1363556,
+    "ast_hash": "76fa5cff2c25b810781b0f4434122532",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0027.jpg": {
+    "mtime": 1795541232.5380616,
+    "seen": 1798289300.1363578,
+    "ast_hash": "1b25371c73747faaa7d5d3fa5165d7e5",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0028.jpg": {
+    "mtime": 1795541232.358611,
+    "seen": 1798289300.13636,
+    "ast_hash": "fc23de679bab8b68a73733d5ef668f1e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0029.jpg": {
+    "mtime": 1795541232.3505838,
+    "seen": 1798289300.1363623,
+    "ast_hash": "db69a9b84d626a7d716758ad163d67fd",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0030.jpg": {
+    "mtime": 1795541232.3602152,
+    "seen": 1798289300.1363645,
+    "ast_hash": "4c779acfc9ede643fa0876359de5f27c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0031.jpg": {
+    "mtime": 1795541232.6985695,
+    "seen": 1798289300.1363666,
+    "ast_hash": "8efc073e8b6a44d24b6aa07fb64d1822",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0032.jpg": {
+    "mtime": 1795541232.927332,
+    "seen": 1798289300.136369,
+    "ast_hash": "3a342032538ed0edfd408ffa5aac7e86",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0033.jpg": {
+    "mtime": 1795541232.9324737,
+    "seen": 1798289300.136371,
+    "ast_hash": "b50716d53cb48536a5c3ecc04c29e169",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0034.jpg": {
+    "mtime": 1795541232.7625182,
+    "seen": 1798289300.1363897,
+    "ast_hash": "40d125df40356263f506eba854d27403",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0035.jpg": {
+    "mtime": 1795541232.7432892,
+    "seen": 1798289300.1363919,
+    "ast_hash": "a5e2dfcbb396dad47750055a7c0baf43",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0036.jpg": {
+    "mtime": 1795541232.7656972,
+    "seen": 1798289300.1363945,
+    "ast_hash": "dbf5d99bc46f54252a9a3d62bea132f6",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0037.jpg": {
+    "mtime": 1795541232.741381,
+    "seen": 1798289300.1363966,
+    "ast_hash": "037f17b0fcc2b0d9f2c3fb811732025e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0038.jpg": {
+    "mtime": 1795541232.7595143,
+    "seen": 1798289300.136399,
+    "ast_hash": "a530a4517939c4a27cd5109b8e56dfb6",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0039.jpg": {
+    "mtime": 1795541232.7398512,
+    "seen": 1798289300.1364014,
+    "ast_hash": "d2dff37d9ea17e12d17cc3b6b3c9d5f2",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0040.jpg": {
+    "mtime": 1795541233.050761,
+    "seen": 1798289300.1364036,
+    "ast_hash": "be12c8f7fc044a94379b8dcb893f1a96",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0041.jpg": {
+    "mtime": 1795541233.0527873,
+    "seen": 1798289300.1364055,
+    "ast_hash": "02f06d6ea33bc348c96db6c4f044dd8c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0042.jpg": {
+    "mtime": 1795541233.0313404,
+    "seen": 1798289300.1364079,
+    "ast_hash": "14d8d4ed8bf324a14a70611fcc5c79ae",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0043.jpg": {
+    "mtime": 1795541233.065627,
+    "seen": 1798289300.13641,
+    "ast_hash": "1d4163b8c7f80b76296ee2a0fb3a7a84",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0044.jpg": {
+    "mtime": 1795541233.025154,
+    "seen": 1798289300.1364124,
+    "ast_hash": "61c76ef613b7808d284b7919bdf6617a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0045.jpg": {
+    "mtime": 1795541232.9794405,
+    "seen": 1798289300.1364162,
+    "ast_hash": "186c88414991988276b018fd5d474cc9",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0046.jpg": {
+    "mtime": 1795541232.9662693,
+    "seen": 1798289300.1364195,
+    "ast_hash": "926c08e9ab2e31fabc91bfd6c4137cda",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0047.jpg": {
+    "mtime": 1795541232.9874415,
+    "seen": 1798289300.136422,
+    "ast_hash": "bac62d92dbcd06e78f12e6137afe4539",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0048.jpg": {
+    "mtime": 1795541233.1126046,
+    "seen": 1798289300.1364253,
+    "ast_hash": "90c9314b4557e2afcd059fca8e9303e3",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0049.jpg": {
+    "mtime": 1795541233.1068282,
+    "seen": 1798289300.136432,
+    "ast_hash": "09ae5f955a22b4fcd8075b8811886e78",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0050.jpg": {
+    "mtime": 1795541233.1026328,
+    "seen": 1798289300.136434,
+    "ast_hash": "2089e344979865215b9031dd175c21e2",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0051.jpg": {
+    "mtime": 1795541233.1157334,
+    "seen": 1798289300.1364365,
+    "ast_hash": "28914165032c40d2f1b1829df43d3e75",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0052.jpg": {
+    "mtime": 1795541233.2789533,
+    "seen": 1798289300.1364386,
+    "ast_hash": "7c3d27ab44857a9f3b5c77ebd23ecfa7",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0053.jpg": {
+    "mtime": 1795541233.1068282,
+    "seen": 1798289300.1364408,
+    "ast_hash": "e5e1b62ba5605c9e02d5e1392b30c5cd",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0054.jpg": {
+    "mtime": 1795541233.1026328,
+    "seen": 1798289300.1364431,
+    "ast_hash": "b27882371b8e70f62d3e057a4fceef28",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0055.jpg": {
+    "mtime": 1795541233.1068282,
+    "seen": 1798289300.1364453,
+    "ast_hash": "3e85ea03efdb6e0301d5827ed13c423e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0056.jpg": {
+    "mtime": 1795541233.3124197,
+    "seen": 1798289300.1364472,
+    "ast_hash": "61ea6e4b922705a08fdc771de6a72555",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0057.jpg": {
+    "mtime": 1795541233.3225477,
+    "seen": 1798289300.1364496,
+    "ast_hash": "7274491f7f9ae72d726939ef3dc15b7d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0058.jpg": {
+    "mtime": 1795541233.3225477,
+    "seen": 1798289300.1364517,
+    "ast_hash": "ebf9fdbe6a02aa3f8fcdad50e7612561",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0059.jpg": {
+    "mtime": 1795541233.3225477,
+    "seen": 1798289300.136454,
+    "ast_hash": "1e60b76ea9505e09de24e919dc63a03d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0060.jpg": {
+    "mtime": 1795541233.3282726,
+    "seen": 1798289300.1364565,
+    "ast_hash": "4a7045685251027445fe08254d3b3d09",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0061.jpg": {
+    "mtime": 1795541233.321508,
+    "seen": 1798289300.1364584,
+    "ast_hash": "ba8f1c2c6018bb37ff1db359e02ddcac",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0062.jpg": {
+    "mtime": 1795541233.3180938,
+    "seen": 1798289300.1364608,
+    "ast_hash": "d506acbe33999009f97bc76f17ab66e0",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0063.jpg": {
+    "mtime": 1795541233.3426785,
+    "seen": 1798289300.136463,
+    "ast_hash": "2b551ef7cf1d263bf8f8e7b6aed2d366",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0064.jpg": {
+    "mtime": 1795541233.4045339,
+    "seen": 1798289300.136465,
+    "ast_hash": "09b65a17469ca2ed4fddcf77d5112afc",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0065.jpg": {
+    "mtime": 1795541233.384062,
+    "seen": 1798289300.1364672,
+    "ast_hash": "9f1477e3ff4d7622121ec8015de2ee76",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0066.jpg": {
+    "mtime": 1795541233.378662,
+    "seen": 1798289300.1364698,
+    "ast_hash": "8dfbfd2fb02f713095f06f9b89362ece",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0067.jpg": {
+    "mtime": 1795541233.384062,
+    "seen": 1798289300.1364717,
+    "ast_hash": "9bf7dcaa5cf3e8435aa573abc1d9fdb7",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0068.jpg": {
+    "mtime": 1795541233.3825407,
+    "seen": 1798289300.136474,
+    "ast_hash": "4dcaee59c32e567f10775e38b057f2ca",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0069.jpg": {
+    "mtime": 1795541233.384062,
+    "seen": 1798289300.1364765,
+    "ast_hash": "3ccdbe864673f544650805627db52320",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0070.jpg": {
+    "mtime": 1795541233.378662,
+    "seen": 1798289300.1364794,
+    "ast_hash": "072ca213e74876dbf1ff0a36c0b58b6d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0071.jpg": {
+    "mtime": 1795541233.373503,
+    "seen": 1798289300.136484,
+    "ast_hash": "eebd09d850f9c2023c294d997be235be",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0072.jpg": {
+    "mtime": 1795541233.442438,
+    "seen": 1798289300.1364868,
+    "ast_hash": "bfabc6b38474d1b72dd17b78104fc23a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0073.jpg": {
+    "mtime": 1795541233.442438,
+    "seen": 1798289300.136489,
+    "ast_hash": "83faba606f8bc1c565f1000a6437f46b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0074.jpg": {
+    "mtime": 1795541233.442438,
+    "seen": 1798289300.1364913,
+    "ast_hash": "f8c62578a82c4fd8de3851b1d80608b7",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0075.jpg": {
+    "mtime": 1795541233.442438,
+    "seen": 1798289300.1364944,
+    "ast_hash": "d3fdfde0c4f27b7ad6509f6f37227a86",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0076.jpg": {
+    "mtime": 1795541233.602739,
+    "seen": 1798289300.1364965,
+    "ast_hash": "c38f33308905d48d05c78e4e8719e151",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0077.jpg": {
+    "mtime": 1795541233.4795816,
+    "seen": 1798289300.1364987,
+    "ast_hash": "6ae2e68169892bdb6326d3d936c5b419",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0078.jpg": {
+    "mtime": 1795541233.4475734,
+    "seen": 1798289300.136501,
+    "ast_hash": "79d4aa47a045de2820191e20c01622f4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0079.jpg": {
+    "mtime": 1795541233.442438,
+    "seen": 1798289300.136503,
+    "ast_hash": "722e6466d44819663be88195640500d1",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0080.jpg": {
+    "mtime": 1795541233.6827064,
+    "seen": 1798289300.1365054,
+    "ast_hash": "06431bbbd43550fecae28ac61830457f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0081.jpg": {
+    "mtime": 1795541233.6858969,
+    "seen": 1798289300.136508,
+    "ast_hash": "b55ff73b6b80410864ae59198bfb8d3f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0082.jpg": {
+    "mtime": 1795541233.6490958,
+    "seen": 1798289300.13651,
+    "ast_hash": "a6850932b93a7ddd3a55499b119b0a8a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0083.jpg": {
+    "mtime": 1795541233.6858969,
+    "seen": 1798289300.1365123,
+    "ast_hash": "673f408a5ebb705a22821e551368f2cd",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0084.jpg": {
+    "mtime": 1795541233.647602,
+    "seen": 1798289300.1365142,
+    "ast_hash": "015ae3aee87a61f9b2ce5146e9985991",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0085.jpg": {
+    "mtime": 1795541233.6423235,
+    "seen": 1798289300.1365166,
+    "ast_hash": "1192b9a3806cadee26fa68592fd11e06",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0086.jpg": {
+    "mtime": 1795541233.6459785,
+    "seen": 1798289300.1365185,
+    "ast_hash": "baa1a578e9e3f149f4177a6c4c783c86",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0087.jpg": {
+    "mtime": 1795541233.6443114,
+    "seen": 1798289300.1365206,
+    "ast_hash": "bc20aca91c56b1437836fedc6a127931",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0088.jpg": {
+    "mtime": 1795541233.7329996,
+    "seen": 1798289300.136523,
+    "ast_hash": "6f4071b20e4b8b240ec92bbba5883e80",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0089.jpg": {
+    "mtime": 1795541233.7329996,
+    "seen": 1798289300.1365252,
+    "ast_hash": "fdbdc612bdca1c05565d3d38926b5a90",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0090.jpg": {
+    "mtime": 1795541233.7284708,
+    "seen": 1798289300.136527,
+    "ast_hash": "3f6d76079f6b3e794cdbef8648b121d5",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0091.jpg": {
+    "mtime": 1795541233.7269623,
+    "seen": 1798289300.1365294,
+    "ast_hash": "a55bb0f86126942d5c15a227a01d5ac4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0092.jpg": {
+    "mtime": 1795541233.7329996,
+    "seen": 1798289300.1365314,
+    "ast_hash": "4e7916095cb579c46cc3aa27fe75befd",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0093.jpg": {
+    "mtime": 1795541233.7284708,
+    "seen": 1798289300.1365335,
+    "ast_hash": "cb0d73da9dfda021d0b997516f38104f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0094.jpg": {
+    "mtime": 1795541233.7225795,
+    "seen": 1798289300.136536,
+    "ast_hash": "86f88bd804a293f427e1bd4049a1317e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0095.jpg": {
+    "mtime": 1795541233.7284708,
+    "seen": 1798289300.1365378,
+    "ast_hash": "f692bcd1ca8f8bad1c76cc13fb236dba",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0096.jpg": {
+    "mtime": 1795541233.813754,
+    "seen": 1798289300.1365402,
+    "ast_hash": "ecbbc5da27b01349ffde5c305469ca34",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0097.jpg": {
+    "mtime": 1795541233.8175163,
+    "seen": 1798289300.1365423,
+    "ast_hash": "2152d0d205b10cfccd15dccdf6d5c312",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0098.jpg": {
+    "mtime": 1795541233.799695,
+    "seen": 1798289300.1365445,
+    "ast_hash": "fc36ac8bdc41270f42c22f440644d947",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0099.jpg": {
+    "mtime": 1795541233.9618504,
+    "seen": 1798289300.1365466,
+    "ast_hash": "2cdff990950d42c70456f77074c73ee8",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0100.jpg": {
+    "mtime": 1795541233.8015437,
+    "seen": 1798289300.1365485,
+    "ast_hash": "b07d8dfea4c19c1ec9059a0227f25eb4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0101.jpg": {
+    "mtime": 1795541233.858011,
+    "seen": 1798289300.136551,
+    "ast_hash": "ad9da0be345b2ec7474cae82e0cb8606",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0102.jpg": {
+    "mtime": 1795541233.8466737,
+    "seen": 1798289300.1365533,
+    "ast_hash": "bb26e3e55033574ac506ad8d309be3fa",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0103.jpg": {
+    "mtime": 1795541233.797516,
+    "seen": 1798289300.1365554,
+    "ast_hash": "d236626839b8a252f5208c3f1ba6245b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0104.jpg": {
+    "mtime": 1795541234.0789602,
+    "seen": 1798289300.1365578,
+    "ast_hash": "5d00a24f8a079589b3f60b30f509692c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0105.jpg": {
+    "mtime": 1795541234.080632,
+    "seen": 1798289300.13656,
+    "ast_hash": "d66f182ab24d7048315b6e237de4cf57",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0106.jpg": {
+    "mtime": 1795541233.9937766,
+    "seen": 1798289300.1365619,
+    "ast_hash": "5ab9d26fe0915e51a8dc9c6b2104b925",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0107.jpg": {
+    "mtime": 1795541234.176682,
+    "seen": 1798289300.1365643,
+    "ast_hash": "4fef20b20e91a1fde649f29e177a202b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0108.jpg": {
+    "mtime": 1795541234.2081873,
+    "seen": 1798289300.1365662,
+    "ast_hash": "8c1ddb6ab44a159a723fde80de3852bc",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0109.jpg": {
+    "mtime": 1795541234.1627152,
+    "seen": 1798289300.1365685,
+    "ast_hash": "2eb8bdc5aaffcc3876e2459b154dfffe",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0110.jpg": {
+    "mtime": 1795541234.0006301,
+    "seen": 1798289300.136571,
+    "ast_hash": "189e3c614924417bb2815f7db4a9cd25",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0111.jpg": {
+    "mtime": 1795541233.9989617,
+    "seen": 1798289300.136573,
+    "ast_hash": "6d278d938ca65440010218d29c0cea8a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0112.jpg": {
+    "mtime": 1795541234.2512136,
+    "seen": 1798289300.1365752,
+    "ast_hash": "575aa4b629b92141b17beb23411d6953",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0113.jpg": {
+    "mtime": 1795541234.2542763,
+    "seen": 1798289300.1365774,
+    "ast_hash": "2651f6c6a5cd3977cfc166780f1083d4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0114.jpg": {
+    "mtime": 1795541234.2458832,
+    "seen": 1798289300.1365795,
+    "ast_hash": "18c8cdf6a0e01553bb97e9e3ed81e59e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0115.jpg": {
+    "mtime": 1795541234.276754,
+    "seen": 1798289300.136582,
+    "ast_hash": "8d90a71b35cfa16fc706f4ed1c3d3776",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0116.jpg": {
+    "mtime": 1795541234.2491415,
+    "seen": 1798289300.1365843,
+    "ast_hash": "a35a0a927e25681055d8a9769524e421",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0117.jpg": {
+    "mtime": 1795541234.2740695,
+    "seen": 1798289300.1365864,
+    "ast_hash": "a318002afbb923c6faab00d3957bbf4e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0118.jpg": {
+    "mtime": 1795541234.2581854,
+    "seen": 1798289300.13659,
+    "ast_hash": "55f379c3f66cfe2fcb808e4596ec67ca",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0119.jpg": {
+    "mtime": 1795541234.2576773,
+    "seen": 1798289300.1365926,
+    "ast_hash": "bb73e019bf025d18c504043510615673",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0120.jpg": {
+    "mtime": 1795541234.3323631,
+    "seen": 1798289300.1365948,
+    "ast_hash": "ee7c6eeb948ae7b51367c4ec71ee9094",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0121.jpg": {
+    "mtime": 1795541234.3313506,
+    "seen": 1798289300.136597,
+    "ast_hash": "22851717d4335cedb428bf934043b63c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0122.jpg": {
+    "mtime": 1795541234.3677244,
+    "seen": 1798289300.1365993,
+    "ast_hash": "e4c577564d5e78580d9199aedc1a631a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0123.jpg": {
+    "mtime": 1795541234.340766,
+    "seen": 1798289300.136602,
+    "ast_hash": "71ed7d54238e734cf1abbc460aa2cdbc",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0124.jpg": {
+    "mtime": 1795541234.3351643,
+    "seen": 1798289300.1366053,
+    "ast_hash": "083d609aec705a4bc0fe74ace71ba922",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0125.jpg": {
+    "mtime": 1795541234.477096,
+    "seen": 1798289300.1366074,
+    "ast_hash": "16ce8f2f02e8e380e3a8fe88664b4cd1",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0126.jpg": {
+    "mtime": 1795541234.3351643,
+    "seen": 1798289300.1366112,
+    "ast_hash": "c0341ea72671f0a21d71484b1bc8b274",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0127.jpg": {
+    "mtime": 1795541234.5859234,
+    "seen": 1798289300.1366136,
+    "ast_hash": "54a9332c4509b53c311eb9bf303b365d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0128.jpg": {
+    "mtime": 1795541234.7951448,
+    "seen": 1798289300.1366158,
+    "ast_hash": "0b54b129242c1442b0514508d659b34e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0129.jpg": {
+    "mtime": 1795541234.6647267,
+    "seen": 1798289300.136618,
+    "ast_hash": "af79f5fe91e0be23eb8d17eded022098",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0130.jpg": {
+    "mtime": 1795541234.6261134,
+    "seen": 1798289300.1366203,
+    "ast_hash": "ed526e14e84daace7d325d1846396bc6",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0131.jpg": {
+    "mtime": 1795541234.6573937,
+    "seen": 1798289300.1366224,
+    "ast_hash": "79a53dcf57c4c2ae4ea1fc4d8e199c47",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0132.jpg": {
+    "mtime": 1795541234.634615,
+    "seen": 1798289300.1366258,
+    "ast_hash": "0638b9838d078b9d09cb5a3f39f8e015",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0133.jpg": {
+    "mtime": 1795541234.6527543,
+    "seen": 1798289300.136628,
+    "ast_hash": "1f132cf52ef1dfd502ecb3b90b4bfed6",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0134.jpg": {
+    "mtime": 1795541234.6234295,
+    "seen": 1798289300.1366303,
+    "ast_hash": "9f67d3ce28e9410deaab6ccdf892dc83",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0135.jpg": {
+    "mtime": 1795541234.7928808,
+    "seen": 1798289300.1366327,
+    "ast_hash": "2be0af53eaf3473763ca9e587cccfb90",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0136.jpg": {
+    "mtime": 1795541234.8404138,
+    "seen": 1798289300.1366353,
+    "ast_hash": "9abc9315d8b6d6e843534453d8d33268",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0137.jpg": {
+    "mtime": 1795541234.8535001,
+    "seen": 1798289300.1366382,
+    "ast_hash": "133ea73a673eb93b09209be31c2f17bf",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0138.jpg": {
+    "mtime": 1795541234.8438303,
+    "seen": 1798289300.1366408,
+    "ast_hash": "7d1d8ff95167929e2a0658adfae4d00d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0139.jpg": {
+    "mtime": 1795541234.8519845,
+    "seen": 1798289300.1366432,
+    "ast_hash": "c8221a27f04f590637a9a911d25e3ca7",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0140.jpg": {
+    "mtime": 1795541234.8545015,
+    "seen": 1798289300.1366458,
+    "ast_hash": "7a0d108c36792dacc51dbeb178b187b4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0141.jpg": {
+    "mtime": 1795541234.8373055,
+    "seen": 1798289300.136648,
+    "ast_hash": "cc322c7cc6f9c9f034451857ef524e2d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0142.jpg": {
+    "mtime": 1795541234.8428137,
+    "seen": 1798289300.136651,
+    "ast_hash": "a7d4e1fd09266b517302b61e118c56a2",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0143.jpg": {
+    "mtime": 1795541234.863055,
+    "seen": 1798289300.1366534,
+    "ast_hash": "2a10fbd44cf52a5b542d94e323875892",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0144.jpg": {
+    "mtime": 1795541234.906123,
+    "seen": 1798289300.1366558,
+    "ast_hash": "62f9db5f57c23d4b340b2b6f61450f82",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0145.jpg": {
+    "mtime": 1795541234.9147184,
+    "seen": 1798289300.1366582,
+    "ast_hash": "c15cecd0d5d1e7c016315275cb0b3cd9",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0146.jpg": {
+    "mtime": 1795541234.8957953,
+    "seen": 1798289300.1366606,
+    "ast_hash": "1d3d82ade27f2467033aecf1799ef192",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0147.jpg": {
+    "mtime": 1795541234.9103863,
+    "seen": 1798289300.1366625,
+    "ast_hash": "dca38ab09b79ce47b1d4d36b87d052d1",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0148.jpg": {
+    "mtime": 1795541234.8994894,
+    "seen": 1798289300.1366646,
+    "ast_hash": "5ec5780c092cf970f4ea06e38bf7a913",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0149.jpg": {
+    "mtime": 1795541234.9088092,
+    "seen": 1798289300.1366668,
+    "ast_hash": "ae7bf4bc8ae550386e2ab8434046369e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0150.jpg": {
+    "mtime": 1795541234.9128177,
+    "seen": 1798289300.1366692,
+    "ast_hash": "98fb13ef82bde547d7a8714779fd44b8",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0151.jpg": {
+    "mtime": 1795541234.9037418,
+    "seen": 1798289300.1366715,
+    "ast_hash": "6ef42b40f0a3cf71f1944542108893c0",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0152.jpg": {
+    "mtime": 1795541234.9672198,
+    "seen": 1798289300.1366735,
+    "ast_hash": "4a866039f24e06dd45be46a04fe1b630",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0153.jpg": {
+    "mtime": 1795541234.9526236,
+    "seen": 1798289300.1366756,
+    "ast_hash": "722837f7c17eb1da5a3ce1d81e7b9335",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0154.jpg": {
+    "mtime": 1795541234.9672198,
+    "seen": 1798289300.136678,
+    "ast_hash": "0929396453727826824ca654be41b015",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0155.jpg": {
+    "mtime": 1795541234.9563644,
+    "seen": 1798289300.1366801,
+    "ast_hash": "9da3b3cd420192e21af65ecc33537b71",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0156.jpg": {
+    "mtime": 1795541235.0146723,
+    "seen": 1798289300.1366825,
+    "ast_hash": "d7b7e6cddfc3178e3a4122da54d03f44",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0157.jpg": {
+    "mtime": 1795541234.9510858,
+    "seen": 1798289300.136685,
+    "ast_hash": "59c89b86988e81a2dbf5419810d2a579",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0158.jpg": {
+    "mtime": 1795541234.949088,
+    "seen": 1798289300.136687,
+    "ast_hash": "dba862cc7139f14b4478a6f1b9cf1eb9",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0159.jpg": {
+    "mtime": 1795541235.1328259,
+    "seen": 1798289300.1366894,
+    "ast_hash": "b04f55c7aa4a652b8c7d4751208e684e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0160.jpg": {
+    "mtime": 1795541235.1790397,
+    "seen": 1798289300.1366918,
+    "ast_hash": "fdbfef040866d0ed3df778757f07c265",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0161.jpg": {
+    "mtime": 1795541235.1813035,
+    "seen": 1798289300.136694,
+    "ast_hash": "d2b09116718bb8ad511a8821fd1846c6",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0162.jpg": {
+    "mtime": 1795541235.163325,
+    "seen": 1798289300.136696,
+    "ast_hash": "86e1baf221be97d3d199bc58bc00ce7e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0163.jpg": {
+    "mtime": 1795541235.1840496,
+    "seen": 1798289300.136698,
+    "ast_hash": "fc7d7667bc4d6f90cb15857fa787a201",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0164.jpg": {
+    "mtime": 1795541235.1726508,
+    "seen": 1798289300.1367004,
+    "ast_hash": "c7e82beb0940f0a833313bf06c0841c4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0165.jpg": {
+    "mtime": 1795541235.2210288,
+    "seen": 1798289300.1367028,
+    "ast_hash": "34f8b857e48258b625a0c6521270e2d6",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0166.jpg": {
+    "mtime": 1795541235.1885679,
+    "seen": 1798289300.136705,
+    "ast_hash": "4db1e979d2dd195aaf59727e26fd44a3",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0167.jpg": {
+    "mtime": 1795541235.231164,
+    "seen": 1798289300.1367073,
+    "ast_hash": "3cb6c4166522eed7b53b7114611f586f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0168.jpg": {
+    "mtime": 1795541235.3926897,
+    "seen": 1798289300.1367095,
+    "ast_hash": "d94837a26949beb6067d1881fb88be6a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0169.jpg": {
+    "mtime": 1795541235.2834203,
+    "seen": 1798289300.1367116,
+    "ast_hash": "9621f32a1d2a41af19850f596f500566",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0170.jpg": {
+    "mtime": 1795541235.2729797,
+    "seen": 1798289300.136714,
+    "ast_hash": "660a96bd8a92bdd9cd91b66e7d5c7a5d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0171.jpg": {
+    "mtime": 1795541235.312388,
+    "seen": 1798289300.136716,
+    "ast_hash": "9af7242d158ff4bbff540bfb888e6f38",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0172.jpg": {
+    "mtime": 1795541235.3480675,
+    "seen": 1798289300.136718,
+    "ast_hash": "7f6408db7d41121b80f1af56ac6c3b4d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0173.jpg": {
+    "mtime": 1795541235.4666278,
+    "seen": 1798289300.1367202,
+    "ast_hash": "af3c40ce61312856071124aef7b90cfe",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0174.jpg": {
+    "mtime": 1795541235.5723662,
+    "seen": 1798289300.136722,
+    "ast_hash": "0ae90ba1715674931533398af93b4712",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0175.jpg": {
+    "mtime": 1795541235.293078,
+    "seen": 1798289300.1367242,
+    "ast_hash": "91d5850d8518e600a038d84edad23b27",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0176.jpg": {
+    "mtime": 1795541236.0111802,
+    "seen": 1798289300.1367266,
+    "ast_hash": "8b7e7a71a85bcc82ffb4ba3ed640437c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0177.jpg": {
+    "mtime": 1795541235.619563,
+    "seen": 1798289300.1367316,
+    "ast_hash": "5e96f46dee54950a5faa45e5ae2de00b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0178.jpg": {
+    "mtime": 1795541235.868682,
+    "seen": 1798289300.136734,
+    "ast_hash": "8a2a0de6d266d6617999675d440d834e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0179.jpg": {
+    "mtime": 1795541235.681393,
+    "seen": 1798289300.136736,
+    "ast_hash": "8cea695c2167f26b7eed55becdf33657",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0180.jpg": {
+    "mtime": 1795541235.8666856,
+    "seen": 1798289300.136738,
+    "ast_hash": "3c7bf37e091d09370e08612b29f6ad48",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0181.jpg": {
+    "mtime": 1795541235.8807716,
+    "seen": 1798289300.1367407,
+    "ast_hash": "76daccdc09b8d58647d73822878388d1",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0182.jpg": {
+    "mtime": 1795541235.9071674,
+    "seen": 1798289300.1367426,
+    "ast_hash": "da67383af6a33a47cdec67b36101dec1",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0183.jpg": {
+    "mtime": 1795541235.8601933,
+    "seen": 1798289300.1367452,
+    "ast_hash": "1a6fa0a2355b8989f4163b7f3336d897",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0184.jpg": {
+    "mtime": 1795541236.229985,
+    "seen": 1798289300.1367476,
+    "ast_hash": "e912206da83116b4cec31c3d84745d35",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0185.jpg": {
+    "mtime": 1795541236.099355,
+    "seen": 1798289300.1367495,
+    "ast_hash": "03efea0919979836607063d07ff1f67f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0186.jpg": {
+    "mtime": 1795541236.052941,
+    "seen": 1798289300.136752,
+    "ast_hash": "4ec5032978cc2cd2f0ac0f1630d3345c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0187.jpg": {
+    "mtime": 1795541236.128104,
+    "seen": 1798289300.1367543,
+    "ast_hash": "cbc06f0684ef76b8efa2a0e19f1cc214",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0188.jpg": {
+    "mtime": 1795541236.119662,
+    "seen": 1798289300.1367564,
+    "ast_hash": "3755c910ebf7b7ecaace3c3406a2ce28",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0189.jpg": {
+    "mtime": 1795541236.054973,
+    "seen": 1798289300.1367588,
+    "ast_hash": "7b5047b1c2d7186b0a3833960135aa39",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0190.jpg": {
+    "mtime": 1795541236.049824,
+    "seen": 1798289300.136761,
+    "ast_hash": "8096de9b522aae8c022008633e35259f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0191.jpg": {
+    "mtime": 1795541236.0725136,
+    "seen": 1798289300.1367629,
+    "ast_hash": "563f08ba2f85f62476e93acaddd63fb4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0192.jpg": {
+    "mtime": 1795541236.2710268,
+    "seen": 1798289300.1367652,
+    "ast_hash": "da414cbe2a4e0ce01f1298deb65c6590",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0193.jpg": {
+    "mtime": 1795541236.2670324,
+    "seen": 1798289300.1367674,
+    "ast_hash": "5db365814c6b86307d35ec6766a39237",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0194.jpg": {
+    "mtime": 1795541236.4924304,
+    "seen": 1798289300.1367695,
+    "ast_hash": "36a8a5b8b0a9dc9a3d6bddd022899aff",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0195.jpg": {
+    "mtime": 1795541236.467005,
+    "seen": 1798289300.136772,
+    "ast_hash": "ecadb3378c26b0a777affdff1dedeab4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0196.jpg": {
+    "mtime": 1795541236.4562387,
+    "seen": 1798289300.1367738,
+    "ast_hash": "3757d960eedc4c2e667840dc8113a506",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0197.jpg": {
+    "mtime": 1795541236.4537194,
+    "seen": 1798289300.136776,
+    "ast_hash": "c9216dfd6d0c9bebfa6de18ef871ba07",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0198.jpg": {
+    "mtime": 1795541236.4512045,
+    "seen": 1798289300.1367784,
+    "ast_hash": "a12c08af5f4de00c6b2bf91565167907",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0199.jpg": {
+    "mtime": 1795541236.4562387,
+    "seen": 1798289300.1367805,
+    "ast_hash": "c0507ea96ec0cc83cc0abb576ec95a79",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0200.jpg": {
+    "mtime": 1795541236.8674996,
+    "seen": 1798289300.136783,
+    "ast_hash": "2ccb2f3c24dcf744bbb5d721525fbd65",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0201.jpg": {
+    "mtime": 1795541236.559241,
+    "seen": 1798289300.1367855,
+    "ast_hash": "35644335d97eba1f21edd79e01e2f33f",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0202.jpg": {
+    "mtime": 1795541236.5326004,
+    "seen": 1798289300.1367877,
+    "ast_hash": "93600e2813caa265c14cd8c536166de4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0203.jpg": {
+    "mtime": 1795541236.5326004,
+    "seen": 1798289300.1367898,
+    "ast_hash": "0fef52ca577615d144f5fb059b4b0e23",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0204.jpg": {
+    "mtime": 1795541236.5357928,
+    "seen": 1798289300.1367934,
+    "ast_hash": "cf7d20c7023ed295ba6078080c2589d2",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0205.jpg": {
+    "mtime": 1795541236.524657,
+    "seen": 1798289300.1367953,
+    "ast_hash": "96fa5eb4188b3b8148bb1d6fd3a9363d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0206.jpg": {
+    "mtime": 1795541236.524657,
+    "seen": 1798289300.1367986,
+    "ast_hash": "fa7d23b7bfd7df9c3ce9299463ed5065",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0207.jpg": {
+    "mtime": 1795541236.9213006,
+    "seen": 1798289300.1368022,
+    "ast_hash": "5dd2872d61a11088efe8aec91d937937",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0208.jpg": {
+    "mtime": 1795541237.015939,
+    "seen": 1798289300.1368046,
+    "ast_hash": "daf04283ebd0cc4e74c10fcfc4a9cde6",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0209.jpg": {
+    "mtime": 1795541237.0186882,
+    "seen": 1798289300.1368077,
+    "ast_hash": "d30c599dd072b4da58a847c947eae15e",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0210.jpg": {
+    "mtime": 1795541237.1281447,
+    "seen": 1798289300.13681,
+    "ast_hash": "4593021acdfa7c7a3275262ef0436c2d",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0211.jpg": {
+    "mtime": 1795541237.0290997,
+    "seen": 1798289300.1368124,
+    "ast_hash": "89d31572fb51da53218cac9357e94c7b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0212.jpg": {
+    "mtime": 1795541237.1301255,
+    "seen": 1798289300.1368146,
+    "ast_hash": "987158065845a54dd9c6c4094c1c49d8",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0213.jpg": {
+    "mtime": 1795541237.0264618,
+    "seen": 1798289300.136817,
+    "ast_hash": "030c3bbbf68714c98b6394db333015e2",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0214.jpg": {
+    "mtime": 1795541237.2384713,
+    "seen": 1798289300.1368191,
+    "ast_hash": "9b8a0f468517671d14939cc38676ef83",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0215.jpg": {
+    "mtime": 1795541237.1526594,
+    "seen": 1798289300.1368215,
+    "ast_hash": "23865ac9e4734a4a42ddfd1e1fa896db",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0216.jpg": {
+    "mtime": 1795541237.6505346,
+    "seen": 1798289300.136824,
+    "ast_hash": "633dfbc7cce5c002a92261e7ecbecffa",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0217.jpg": {
+    "mtime": 1795541237.4644086,
+    "seen": 1798289300.1368275,
+    "ast_hash": "709d45ad038042bff71cbb29ccfc9a8a",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0218.jpg": {
+    "mtime": 1795541237.717337,
+    "seen": 1798289300.1368296,
+    "ast_hash": "98b7f1ccf6f35ea92d11af517efa3ca9",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0219.jpg": {
+    "mtime": 1795541237.4702773,
+    "seen": 1798289300.136832,
+    "ast_hash": "a760636a841702faa202c4c3cf6b3d3b",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0220.jpg": {
+    "mtime": 1795541237.717337,
+    "seen": 1798289300.1368341,
+    "ast_hash": "3123f6207e63a6e12a5b09fa92db8b13",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0221.jpg": {
+    "mtime": 1795541237.473198,
+    "seen": 1798289300.1368363,
+    "ast_hash": "9217cb8817e94a7be62e92fc47a444b4",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0222.jpg": {
+    "mtime": 1795541237.4600801,
+    "seen": 1798289300.1368387,
+    "ast_hash": "ebab872f6df1546a8a0cca764ca0fd10",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0223.jpg": {
+    "mtime": 1795541237.4560912,
+    "seen": 1798289300.1368408,
+    "ast_hash": "598d6b63c9572cbfa135208456a3a09c",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/tools/tiles/t0224.jpg": {
+    "mtime": 1795541237.9651904,
+    "seen": 1798289300.136843,
+    "ast_hash": "d98db6d2053802eedb9c15b94670ed7b",
+    "semantic_hash": ""
+  },
+  "public/assets/images/og-samsara-cikuray.png": {
+    "mtime": 1795619452.1430647,
+    "seen": 1798289300.1368625,
+    "ast_hash": "8f4e6047154ab11f96d81706414947ef",
+    "semantic_hash": ""
+  },
+  "marketing/peta-gosip/assets/audio/vo.mp3": {
+    "mtime": 1795541258.1777701,
+    "seen": 1798289300.1368647,
+    "ast_hash": "6bd28c42aeeffb8d12d23c82dac2e5df",
     "semantic_hash": ""
   },
   "package-lock.json": {

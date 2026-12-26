@@ -542,7 +542,9 @@ const App = {
       const motorCount = hasVehicle ? App.state.motorcycleCount : 0;
       const carCount = hasVehicle ? App.state.carCount : 0;
 
-      const simaksiCost = count * SAMSARA_CONFIG.pricing.simaksiPerPerson;
+      const simaksiUnitRate = (App.wizard && App.wizard.getSimaksiRate) ? App.wizard.getSimaksiRate() : SAMSARA_CONFIG.pricing.simaksiPerPerson;
+      const simaksiCatLabel = (App.wizard && App.wizard.category === 'tektok') ? 'Tektok' : 'Camp';
+      const simaksiCost = count * simaksiUnitRate;
       const ojekCost = ojekCount * SAMSARA_CONFIG.pricing.ojekPerTrip;
       const parkingCost = (motorCount * (SAMSARA_CONFIG.pricing.parkingMotor || 10000)) + (carCount * (SAMSARA_CONFIG.pricing.parkingCar || 25000));
       const total = simaksiCost + ojekCost + parkingCost;
@@ -552,7 +554,7 @@ const App = {
         if (el) el.innerText = text;
       };
 
-      setEl('txtSimaksiSub', `SIMAKSI (${count} Org):`);
+      setEl('txtSimaksiSub', `SIMAKSI ${simaksiCatLabel} (${count} Org):`);
       setEl('valSimaksiSub', `Rp ${simaksiCost.toLocaleString('id-ID')}`);
       setEl('bookOjekTotalLabel', `Rp ${ojekCost.toLocaleString('id-ID')}`);
       setEl('txtOjekSub', `Ojek (${ojekCount} Armada):`);
@@ -754,6 +756,13 @@ const App = {
 
     category: 'camp',
 
+    getSimaksiRate() {
+      if (this.category === 'tektok' && SAMSARA_CONFIG.pricing.simaksiTektokPerPerson !== undefined) {
+        return SAMSARA_CONFIG.pricing.simaksiTektokPerPerson;
+      }
+      return SAMSARA_CONFIG.pricing.simaksiPerPerson;
+    },
+
     setCategory(cat) {
       this.category = cat;
       const tektokLabel = document.getElementById('catTektokLabel');
@@ -797,6 +806,7 @@ const App = {
         if (returnDateLabel) returnDateLabel.innerText = 'ESTIMASI TURUN';
       }
       this.recalc();
+      if (App.booking && App.booking.recalc) App.booking.recalc();
     },
 
     onDateChange() {
@@ -819,7 +829,9 @@ const App = {
       }
 
       const count = App.state.climbers;
-      const simaksiCost = count * SAMSARA_CONFIG.pricing.simaksiPerPerson;
+      const simaksiUnitRate = this.getSimaksiRate();
+      const simaksiCatLabel = this.category === 'tektok' ? 'Tektok' : 'Camp';
+      const simaksiCost = count * simaksiUnitRate;
       const ojekCost = this.ojekCount * SAMSARA_CONFIG.pricing.ojekPerTrip;
       const hasVehicle = App.state.hasVehicle;
       const motorCount = hasVehicle ? App.state.motorcycleCount : 0;
@@ -836,7 +848,7 @@ const App = {
         if (el) el.innerText = text;
       };
 
-      setEl('wzTxtSimaksiSub', `SIMAKSI (${count} Org @ Rp ${SAMSARA_CONFIG.pricing.simaksiPerPerson.toLocaleString('id-ID')}):`);
+      setEl('wzTxtSimaksiSub', `SIMAKSI ${simaksiCatLabel} (${count} Org @ Rp ${simaksiUnitRate.toLocaleString('id-ID')}):`);
       setEl('wzValSimaksiSub', `Rp ${simaksiCost.toLocaleString('id-ID')}`);
       setEl('wzOjekTotalLabel', `Rp ${ojekCost.toLocaleString('id-ID')}`);
       setEl('wzTxtOjekSub', `Shuttle Ojek (${this.ojekCount} Armada):`);

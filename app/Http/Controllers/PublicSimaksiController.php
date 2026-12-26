@@ -255,7 +255,8 @@ class PublicSimaksiController extends Controller
                 hasVehicle: $hasVehicle,
                 motorcycleCount: $motorcycleCount,
                 carCount: $carCount,
-                uniqueCode: $uniqueCode
+                uniqueCode: $uniqueCode,
+                hikingCategory: $hikingCategory
             );
 
             $simaksiFee = $tariffCalc['simaksi_fee'];

@@ -61,8 +61,11 @@ class AppSetting extends Model
      */
     public static function getTariffs(): array
     {
+        $simaksiCamp = (float) static::get('simaksi_fee_per_person', 25000);
+
         return [
-            'simaksi_fee_per_person' => (float) static::get('simaksi_fee_per_person', 25000),
+            'simaksi_fee_per_person' => $simaksiCamp,
+            'simaksi_tektok_fee_per_person' => (float) static::get('simaksi_tektok_fee_per_person', $simaksiCamp),
             'ojek_fee_per_trip' => (float) static::get('ojek_fee_per_trip', 30000),
             'ojek_basecamp_share' => (float) static::get('ojek_basecamp_share', 5000),
             'ojek_route_name' => (string) static::get('ojek_route_name', 'Basecamp → Pos 1'),

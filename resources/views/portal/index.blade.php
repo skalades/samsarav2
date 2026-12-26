@@ -139,17 +139,23 @@
             <label class="label">Kategori Pendakian</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <label id="catTektokLabel" class="relative flex flex-col p-3 rounded-xl border border-line-strong bg-raised cursor-pointer hover:border-cyan-400/50 transition">
-                <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-cyan-400">
-                  <input type="radio" name="wzCategory" value="tektok" class="accent-cyan-400 w-4 h-4" onchange="App.wizard.setCategory('tektok')">
-                  <span>TEKTOK (1 HARI)</span>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-cyan-400">
+                    <input type="radio" name="wzCategory" value="tektok" class="accent-cyan-400 w-4 h-4" onchange="App.wizard.setCategory('tektok')">
+                    <span>TEKTOK (1 HARI)</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-cyan-300 tabular-nums whitespace-nowrap">Rp {{ format_nominal($tariffs['simaksi_tektok_fee_per_person'] ?? ($tariffs['simaksi_fee_per_person'] ?? 25000)) }}/org</span>
                 </div>
                 <span class="text-xs text-muted mt-1 leading-snug">Buka Gerbang: 03:00–07:00 WIB. Turun hari yang sama (tanpa tenda).</span>
               </label>
 
               <label id="catCampLabel" class="relative flex flex-col p-3 rounded-xl border border-emerald-500/50 bg-emerald-500/10 cursor-pointer hover:border-emerald-400 transition">
-                <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-emerald-400">
-                  <input type="radio" name="wzCategory" value="camp" checked class="accent-emerald-400 w-4 h-4" onchange="App.wizard.setCategory('camp')">
-                  <span>CAMP (BERMALAM)</span>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-emerald-400">
+                    <input type="radio" name="wzCategory" value="camp" checked class="accent-emerald-400 w-4 h-4" onchange="App.wizard.setCategory('camp')">
+                    <span>CAMP (BERMALAM)</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-emerald-300 tabular-nums whitespace-nowrap">Rp {{ format_nominal($tariffs['simaksi_fee_per_person'] ?? 25000) }}/org</span>
                 </div>
                 <span class="text-xs text-muted mt-1 leading-snug">Buka Gerbang: Mulai 07:00 WIB. Camp di Pos 2 atau Pos 3 (disarankan Pos 3).</span>
               </label>

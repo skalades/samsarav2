@@ -277,7 +277,8 @@
       <h2 class="font-display font-bold text-xl md:text-2xl text-ink mt-1">Transparan, tanpa biaya tersembunyi</h2>
       <dl class="mt-5 divide-y divide-line">
         @foreach([
-          ['SIMAKSI', 'per orang', $tariffs['simaksi_fee_per_person'] ?? 25000],
+          ['SIMAKSI Camp', 'per orang · bermalam', $tariffs['simaksi_fee_per_person'] ?? 25000],
+          ['SIMAKSI Tektok', 'per orang · 1 hari', $tariffs['simaksi_tektok_fee_per_person'] ?? ($tariffs['simaksi_fee_per_person'] ?? 25000)],
           ['Ojek '.($tariffs['ojek_route_name'] ?? 'Basecamp → Pos 1'), 'per perjalanan', $tariffs['ojek_fee_per_trip'] ?? 30000],
           ['Parkir motor', 'per kendaraan', $tariffs['parking_motor_fee'] ?? 10000],
           ['Parkir mobil', 'per kendaraan', $tariffs['parking_car_fee'] ?? 25000],

@@ -188,19 +188,34 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- SIMAKSI -->
+        <!-- SIMAKSI Camp -->
         <div class="p-3.5 rounded-lg bg-raised border border-line-strong space-y-2">
           <div class="flex items-center justify-between">
             <label for="simaksi_fee" class="text-[10px] font-bold text-stone-300 uppercase">
-              Permit SIMAKSI / Orang (Rp)
+              Permit SIMAKSI Camp / Orang (Rp)
             </label>
-            <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">WAJIB</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">CAMP · WAJIB</span>
           </div>
           <div class="relative">
             <span class="absolute left-3 top-2.5 text-stone-500 font-bold">Rp</span>
             <input type="text" inputmode="numeric" data-currency-input id="simaksi_fee" name="simaksi_fee_per_person" value="{{ format_nominal(old('simaksi_fee_per_person', $tariffs['simaksi_fee_per_person'])) }}" required class="w-full bg-raised border border-line-strong rounded-lg pl-10 pr-3 py-2 text-white font-bold text-sm focus:outline-none focus:border-brand">
           </div>
-          <p class="text-[9px] text-stone-400">Tarif izin resmi masuk kawasan konservasi {{ \App\Models\AppSetting::get('mountain_name', 'Gunung Cikuray') }} per pendaki.</p>
+          <p class="text-[9px] text-stone-400">Tarif izin resmi masuk kawasan konservasi {{ \App\Models\AppSetting::get('mountain_name', 'Gunung Cikuray') }} untuk kategori Camp (bermalam) per pendaki.</p>
+        </div>
+
+        <!-- SIMAKSI Tektok -->
+        <div class="p-3.5 rounded-lg bg-raised border border-line-strong space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="simaksi_tektok_fee" class="text-[10px] font-bold text-stone-300 uppercase">
+              Permit SIMAKSI Tektok / Orang (Rp)
+            </label>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">TEKTOK</span>
+          </div>
+          <div class="relative">
+            <span class="absolute left-3 top-2.5 text-stone-500 font-bold">Rp</span>
+            <input type="text" inputmode="numeric" data-currency-input id="simaksi_tektok_fee" name="simaksi_tektok_fee_per_person" value="{{ format_nominal(old('simaksi_tektok_fee_per_person', $tariffs['simaksi_tektok_fee_per_person'] ?? $tariffs['simaksi_fee_per_person'])) }}" required class="w-full bg-raised border border-line-strong rounded-lg pl-10 pr-3 py-2 text-white font-bold text-sm focus:outline-none focus:border-cyan-400">
+          </div>
+          <p class="text-[9px] text-stone-400">Tarif izin resmi pendakian tektok (1 hari pulang-pergi tanpa tenda) per pendaki.</p>
         </div>
 
         <!-- Shuttle Ojek Trail -->

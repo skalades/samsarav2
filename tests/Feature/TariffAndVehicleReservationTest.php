@@ -462,4 +462,108 @@ class TariffAndVehicleReservationTest extends TestCase
         $portalResponseEnabled->assertSee('Radio Darurat: 149.250 MHz');
         $portalResponseEnabled->assertSee('Radio jalur');
     }
+
+    public function test_superadmin_can_configure_separate_tektok_tariff_and_registration_uses_it(): void
+    {
+        $superadmin = User::factory()->create([
+            'role' => 'superadmin',
+            'status' => 'active',
+        ]);
+
+        InventoryItem::updateOrCreate(
+            ['sku' => 'SRV-SIMAKSI-TEKTOK'],
+            ['name' => 'SIMAKSI Tektok', 'category' => 'izin', 'type' => 'service', 'price' => 25000]
+        );
+
+        // Settings page renders tektok tariff input
+        $settingsPage = $this->actingAs($superadmin)->get(route('management.settings.tariffs'));
+        $settingsPage->assertStatus(200);
+        $settingsPage->assertSee('simaksi_tektok_fee_per_person');
+        $settingsPage->assertSee('Permit SIMAKSI Tektok / Orang (Rp)');
+
+        // Update distinct rates: Camp = 35.000, Tektok = 20.000
+        $updateResponse = $this->actingAs($superadmin)->post(route('management.settings.tariffs.update'), [
+            'simaksi_fee_per_person' => 35000,
+            'simaksi_tektok_fee_per_person' => 20000,
+            'ojek_fee_per_trip' => 20000,
+            'parking_motor_fee' => 10000,
+            'parking_car_fee' => 25000,
+            'trash_deposit_enabled' => 0,
+            'trash_deposit_amount' => 50000,
+        ]);
+
+        $updateResponse->assertRedirect(route('management.settings.tariffs'));
+        $this->assertEquals(35000, AppSetting::get('simaksi_fee_per_person'));
+        $this->assertEquals(20000, AppSetting::get('simaksi_tektok_fee_per_person'));
+        $this->assertEquals(35000, InventoryItem::where('sku', 'SRV-SIMAKSI')->value('price'));
+        $this->assertEquals(20000, InventoryItem::where('sku', 'SRV-SIMAKSI-TEKTOK')->value('price'));
+
+        // Portal displays both tariffs
+        $portal = $this->get(route('portal.home'));
+        $portal->assertOk();
+        $portal->assertSee('SIMAKSI Camp');
+        $portal->assertSee('SIMAKSI Tektok');
+        $portal->assertSee('Rp 35.000');
+        $portal->assertSee('Rp 20.000');
+
+        // Public registration as TEKTOK (2 climbers * 20.000 = 40.000)
+        $tektokRes = $this->postJson(route('portal.simaksi.register'), [
+            'hiking_category' => 'tektok',
+            'hiking_date' => now()->addDays(5)->toDateString(),
+            'leader_name' => 'Rafi Tektok',
+            'leader_nik' => '3205011993080101',
+            'leader_phone' => '081234567101',
+            'leader_city' => 'Garut',
+            'emergency_contact_name' => 'Budi',
+            'emergency_contact_phone' => '081299887101',
+            'members' => [
+                ['full_name' => 'Rafi Tektok', 'nik' => '3205011993080101', 'gender' => 'L'],
+                ['full_name' => 'Taufik Tektok', 'nik' => '3205011993080102', 'gender' => 'L'],
+            ],
+            'payment_method' => 'cash_pos',
+        ]);
+        $tektokRes->assertOk();
+        $tektokReg = SimaksiRegistration::where('leader_name', 'Rafi Tektok')->firstOrFail();
+        $this->assertEquals(40000, (float) $tektokReg->simaksi_fee);
+        $this->assertEquals(40000, (float) $tektokReg->total_amount);
+
+        // Public registration as CAMP (2 climbers * 35.000 = 70.000)
+        $campRes = $this->postJson(route('portal.simaksi.register'), [
+            'hiking_category' => 'camp',
+            'planned_campsite' => 'POS_3',
+            'hiking_date' => now()->addDays(6)->toDateString(),
+            'return_date' => now()->addDays(7)->toDateString(),
+            'leader_name' => 'Salsa Camp',
+            'leader_nik' => '3205011993080201',
+            'leader_phone' => '081234567201',
+            'leader_city' => 'Bandung',
+            'emergency_contact_name' => 'Siti',
+            'emergency_contact_phone' => '081299887201',
+            'members' => [
+                ['full_name' => 'Salsa Camp', 'nik' => '3205011993080201', 'gender' => 'P'],
+                ['full_name' => 'Nadia Camp', 'nik' => '3205011993080202', 'gender' => 'P'],
+            ],
+            'payment_method' => 'cash_pos',
+        ]);
+        $campRes->assertOk();
+        $campReg = SimaksiRegistration::where('leader_name', 'Salsa Camp')->firstOrFail();
+        $this->assertEquals(70000, (float) $campReg->simaksi_fee);
+        $this->assertEquals(70000, (float) $campReg->total_amount);
+    }
+
+    public function test_tektok_tariff_falls_back_to_camp_tariff_when_not_configured(): void
+    {
+        AppSetting::where('key', 'simaksi_tektok_fee_per_person')->delete();
+        AppSetting::set('simaksi_fee_per_person', 32000, 'Tarif SIMAKSI Camp', 'number', 'tariffs');
+
+        $tariffs = AppSetting::getTariffs();
+        $this->assertEquals(32000, $tariffs['simaksi_fee_per_person']);
+        $this->assertEquals(32000, $tariffs['simaksi_tektok_fee_per_person']);
+
+        $calc = app(\App\Services\TariffCalculatorService::class)->calculate(
+            totalClimbers: 3,
+            hikingCategory: 'tektok'
+        );
+        $this->assertEquals(96000, $calc['simaksi_fee']);
+    }
 }

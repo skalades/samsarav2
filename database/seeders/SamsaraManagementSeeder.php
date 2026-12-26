@@ -109,7 +109,8 @@ class SamsaraManagementSeeder extends Seeder
 
         // 4. Inventory & Catalog
         $inventoryItems = [
-            ['sku' => 'SRV-SIMAKSI', 'name' => 'SIMAKSI Masuk Jalur Samsara', 'category' => 'izin', 'type' => 'service', 'price' => 25000, 'stock_total' => 9999, 'stock_available' => 9999, 'unit' => 'orang', 'description' => 'Izin resmi masuk kawasan konservasi Gunung Cikuray.'],
+            ['sku' => 'SRV-SIMAKSI', 'name' => 'SIMAKSI Camp Jalur Samsara', 'category' => 'izin', 'type' => 'service', 'price' => 25000, 'stock_total' => 9999, 'stock_available' => 9999, 'unit' => 'orang', 'description' => 'Izin resmi masuk kawasan konservasi Gunung Cikuray kategori Camp (bermalam).'],
+            ['sku' => 'SRV-SIMAKSI-TEKTOK', 'name' => 'SIMAKSI Tektok Jalur Samsara', 'category' => 'izin', 'type' => 'service', 'price' => 25000, 'stock_total' => 9999, 'stock_available' => 9999, 'unit' => 'orang', 'description' => 'Izin resmi masuk kawasan konservasi Gunung Cikuray kategori Tektok (1 hari pulang-pergi).'],
             ['sku' => 'SRV-OJEK', 'name' => 'Shuttle Ojek Basecamp - Pos 1', 'category' => 'shuttle_ojek', 'type' => 'service', 'price' => 30000, 'stock_total' => 9999, 'stock_available' => 9999, 'unit' => 'trip', 'description' => 'Layanan armada ojek warga lokal melalui perkebunan warga.'],
             ['sku' => 'SRV-PORTER', 'name' => 'Jasa Porter Jalur Samsara (2H1M)', 'category' => 'porter', 'type' => 'service', 'price' => 350000, 'stock_total' => 10, 'stock_available' => 7, 'unit' => 'trip', 'description' => 'Beban maksimal 20 KG hingga Camping Ground Pos 4.'],
             ['sku' => 'RNT-SB-TH', 'name' => 'Sleeping Bag Thermal Polar Bulu', 'category' => 'alat_gunung', 'type' => 'rental', 'price' => 20000, 'stock_total' => 45, 'stock_available' => 38, 'unit' => 'unit/malam', 'description' => 'Kenyamanan isolasi termal hingga suhu 5°C.'],
@@ -129,7 +130,11 @@ class SamsaraManagementSeeder extends Seeder
         // 4b. Expedition Tariffs & Policies Settings
         AppSetting::updateOrCreate(
             ['key' => 'simaksi_fee_per_person'],
-            ['value' => '25000', 'label' => 'Tarif Masuk SIMAKSI', 'description' => 'Biaya permit masuk konservasi per orang', 'type' => 'number', 'group' => 'tariffs']
+            ['value' => '25000', 'label' => 'Tarif Masuk SIMAKSI Camp', 'description' => 'Biaya permit masuk konservasi kategori Camp (bermalam) per orang', 'type' => 'number', 'group' => 'tariffs']
+        );
+        AppSetting::updateOrCreate(
+            ['key' => 'simaksi_tektok_fee_per_person'],
+            ['value' => '25000', 'label' => 'Tarif Masuk SIMAKSI Tektok', 'description' => 'Biaya permit masuk konservasi kategori Tektok (1 hari) per orang', 'type' => 'number', 'group' => 'tariffs']
         );
         AppSetting::updateOrCreate(
             ['key' => 'ojek_fee_per_trip'],

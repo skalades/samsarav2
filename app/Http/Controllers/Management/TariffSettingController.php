@@ -43,6 +43,7 @@ class TariffSettingController extends Controller
 
             // Tariffs & Logistics
             'simaksi_fee_per_person' => 'required|numeric|min:0',
+            'simaksi_tektok_fee_per_person' => 'nullable|numeric|min:0',
             'ojek_fee_per_trip' => 'required|numeric|min:0',
             'ojek_basecamp_share' => 'nullable|numeric|min:0',
             'ojek_route_name' => 'nullable|string|max:255',
@@ -79,6 +80,9 @@ class TariffSettingController extends Controller
         ]);
 
         $simaksi = (float) $request->input('simaksi_fee_per_person');
+        $simaksiTektok = $request->filled('simaksi_tektok_fee_per_person')
+            ? (float) $request->input('simaksi_tektok_fee_per_person')
+            : (float) AppSetting::get('simaksi_tektok_fee_per_person', $simaksi);
         $ojek = (float) $request->input('ojek_fee_per_trip');
         $ojekShare = (float) $request->input('ojek_basecamp_share', 5000);
         $ojekRoute = $request->input('ojek_route_name', 'Basecamp SAMSARA - Pos 1 (Perkebunan Warga)');
@@ -128,7 +132,8 @@ class TariffSettingController extends Controller
         }
 
         // Update Tariffs & Policies
-        AppSetting::set('simaksi_fee_per_person', $simaksi, 'Tarif Masuk SIMAKSI', 'number', 'tariffs');
+        AppSetting::set('simaksi_fee_per_person', $simaksi, 'Tarif Masuk SIMAKSI Camp', 'number', 'tariffs');
+        AppSetting::set('simaksi_tektok_fee_per_person', $simaksiTektok, 'Tarif Masuk SIMAKSI Tektok', 'number', 'tariffs');
         AppSetting::set('ojek_fee_per_trip', $ojek, 'Tarif Shuttle Ojek Trail', 'number', 'tariffs');
         AppSetting::set('ojek_basecamp_share', $ojekShare, 'Bagi Hasil Kas Jalur Ojek', 'number', 'tariffs');
         AppSetting::set('ojek_route_name', $ojekRoute, 'Nama Trayek Shuttle Ojek', 'string', 'tariffs');
@@ -243,6 +248,7 @@ class TariffSettingController extends Controller
 
         // Keep Inventory Catalog (POS) in sync
         InventoryItem::where('sku', 'SRV-SIMAKSI')->update(['price' => $simaksi]);
+        InventoryItem::where('sku', 'SRV-SIMAKSI-TEKTOK')->update(['price' => $simaksiTektok]);
         InventoryItem::where('sku', 'SRV-OJEK')->update(['price' => $ojek]);
         InventoryItem::where('sku', 'SRV-PORTER')->update(['price' => $porter]);
         InventoryItem::where('sku', 'PRK-MOTOR')->update(['price' => $parkMotor]);
@@ -256,6 +262,7 @@ class TariffSettingController extends Controller
             description: 'Superadmin memperbarui konfigurasi sistem operasional ekspedisi (Tarif, Kuota, Kontak SAR, dan Rekening Bank).',
             payload: [
                 'simaksi_fee' => $simaksi,
+                'simaksi_tektok_fee' => $simaksiTektok,
                 'ojek_fee' => $ojek,
                 'porter_fee' => $porter,
                 'parking_motor_fee' => $parkMotor,

@@ -144,6 +144,7 @@ class SeoMetadataService
         $mountain = $profile['mountain_name'] ?? 'Gunung Cikuray';
         $basecamp = $profile['basecamp_name'] ?? 'Basecamp SAMSARA';
         $simaksiFee = $this->formatRp($tariffs['simaksi_fee_per_person'] ?? 25000);
+        $simaksiTektokFee = $this->formatRp($tariffs['simaksi_tektok_fee_per_person'] ?? ($tariffs['simaksi_fee_per_person'] ?? 25000));
         $ojekFee = $this->formatRp($tariffs['ojek_fee_per_trip'] ?? 30000);
         $maxQuota = (int) ($profile['default_daily_quota'] ?? 150);
 
@@ -154,7 +155,7 @@ class SeoMetadataService
             ],
             [
                 'q' => 'Berapa tarif SIMAKSI, ojek, porter, dan parkir di '.$basecamp.'?',
-                'a' => 'Tarif resmi SIMAKSI adalah '.$simaksiFee.' per pendaki, shuttle ojek '.($tariffs['ojek_route_name'] ?? 'Basecamp → Pos 1').' sebesar '.$ojekFee.' per perjalanan, jasa porter lokal '.$this->formatRp($tariffs['porter_fee_per_trip'] ?? 350000).' per trip (maks. 20 kg), parkir motor '.$this->formatRp($tariffs['parking_motor_fee'] ?? 10000).', dan parkir mobil '.$this->formatRp($tariffs['parking_car_fee'] ?? 25000).'. Kuota konservasi dibatasi '.$maxQuota.' pendaki per hari.',
+                'a' => 'Tarif resmi SIMAKSI adalah '.$simaksiFee.' per pendaki untuk Camp (bermalam) dan '.$simaksiTektokFee.' per pendaki untuk Tektok (1 hari), shuttle ojek '.($tariffs['ojek_route_name'] ?? 'Basecamp → Pos 1').' sebesar '.$ojekFee.' per perjalanan, jasa porter lokal '.$this->formatRp($tariffs['porter_fee_per_trip'] ?? 350000).' per trip (maks. 20 kg), parkir motor '.$this->formatRp($tariffs['parking_motor_fee'] ?? 10000).', dan parkir mobil '.$this->formatRp($tariffs['parking_car_fee'] ?? 25000).'. Kuota konservasi dibatasi '.$maxQuota.' pendaki per hari.',
             ],
             [
                 'q' => 'Jam berapa harus check-in di basecamp?',
@@ -392,7 +393,8 @@ class SeoMetadataService
                 '@type' => 'OfferCatalog',
                 'name' => 'Tarif Resmi Pendakian '.$basecamp,
                 'itemListElement' => [
-                    $this->buildOffer('Tiket SIMAKSI Online '.$mountain.' (per orang)', $tariffs['simaksi_fee_per_person'] ?? 25000, $canonical),
+                    $this->buildOffer('Tiket SIMAKSI Online '.$mountain.' — Camp (per orang)', $tariffs['simaksi_fee_per_person'] ?? 25000, $canonical),
+                    $this->buildOffer('Tiket SIMAKSI Online '.$mountain.' — Tektok 1 Hari (per orang)', $tariffs['simaksi_tektok_fee_per_person'] ?? ($tariffs['simaksi_fee_per_person'] ?? 25000), $canonical),
                     $this->buildOffer('Shuttle Ojek '.($tariffs['ojek_route_name'] ?? 'Basecamp → Pos 1').' (per perjalanan)', $tariffs['ojek_fee_per_trip'] ?? 30000, $canonical),
                     $this->buildOffer('Jasa Porter Lokal Gunung Cikuray (per trip 2H1M, maks. 20 kg)', $tariffs['porter_fee_per_trip'] ?? 350000, $canonical),
                     $this->buildOffer('Parkir Sepeda Motor 24 Jam Basecamp', $tariffs['parking_motor_fee'] ?? 10000, $canonical),
@@ -533,7 +535,8 @@ class SeoMetadataService
             "- Panjang Jalur & Estimasi Naik: ±{$totalKm} km (±{$totalHours} jam jalan kaki dari Basecamp ke Puncak)",
             '',
             '## Tarif Resmi (IDR)',
-            '- SIMAKSI Pendakian: '.$this->formatRp($tariffs['simaksi_fee_per_person'] ?? 25000).' / orang',
+            '- SIMAKSI Pendakian Camp (bermalam): '.$this->formatRp($tariffs['simaksi_fee_per_person'] ?? 25000).' / orang',
+            '- SIMAKSI Pendakian Tektok (1 hari): '.$this->formatRp($tariffs['simaksi_tektok_fee_per_person'] ?? ($tariffs['simaksi_fee_per_person'] ?? 25000)).' / orang',
             '- Shuttle Ojek Trail ('.($tariffs['ojek_route_name'] ?? 'Basecamp → Pos 1').'): '.$this->formatRp($tariffs['ojek_fee_per_trip'] ?? 30000).' / perjalanan',
             '- Porter Lokal (maks. 20 kg): '.$this->formatRp($tariffs['porter_fee_per_trip'] ?? 350000).' / trip (2H1M)',
             '- Parkir Motor (24 jam): '.$this->formatRp($tariffs['parking_motor_fee'] ?? 10000).' / unit',
