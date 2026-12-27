@@ -36,6 +36,11 @@ class RewatermarkGroupPhotosCommand extends Command
         $targetLabel = $code ? "kode {$code}" : 'seluruh foto regu yang ada';
         $this->info("Menjalankan regenerate watermark{$modeLabel} untuk {$targetLabel}...");
 
+        $repairedGate = $photoService->repairStaleGatePhotoPaths($code, $dryRun);
+        if ($repairedGate > 0) {
+            $this->info(($dryRun ? 'Akan memperbaiki' : 'Memperbaiki')." {$repairedGate} path gate_photo_path yang tertinggal.");
+        }
+
         $stats = $photoService->rewatermarkAll($code, $dryRun);
 
         $this->table(

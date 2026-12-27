@@ -161,9 +161,13 @@ class GroupPhotoService
             throw new \RuntimeException("Gagal menyimpan hasil regenerate foto regu {$registration->registration_code}.");
         }
 
-        $registration->update([
+        $updates = [
             'group_photo_path' => $relativeNewPath,
-        ]);
+        ];
+        if ($registration->gate_photo_path === $oldPath) {
+            $updates['gate_photo_path'] = $relativeNewPath;
+        }
+        $registration->update($updates);
 
         if ($oldPath !== $relativeNewPath && Storage::disk($this->disk)->exists($oldPath)) {
             Storage::disk($this->disk)->delete($oldPath);
@@ -224,6 +228,37 @@ class GroupPhotoService
         }
 
         return $stats;
+    }
+
+    /**
+     * Repair DB rows where gate_photo_path points to a missing file (e.g. old
+     * renamed path) while group_photo_path points to a valid existing file.
+     */
+    public function repairStaleGatePhotoPaths(?string $code = null, bool $dryRun = false): int
+    {
+        $query = SimaksiRegistration::query()
+            ->whereNotNull('gate_photo_path')
+            ->whereNotNull('group_photo_path')
+            ->whereColumn('gate_photo_path', '!=', 'group_photo_path');
+
+        if ($code !== null && trim($code) !== '') {
+            $query->where('registration_code', strtoupper(trim($code)));
+        }
+
+        $repaired = 0;
+        foreach ($query->get() as $reg) {
+            $gateExists = Storage::disk($this->disk)->exists($reg->gate_photo_path);
+            $groupExists = Storage::disk($this->disk)->exists($reg->group_photo_path);
+
+            if (! $gateExists && $groupExists) {
+                if (! $dryRun) {
+                    $reg->update(['gate_photo_path' => $reg->group_photo_path]);
+                }
+                $repaired++;
+            }
+        }
+
+        return $repaired;
     }
 
     /**
