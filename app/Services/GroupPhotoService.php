@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class GroupPhotoService
 {
@@ -114,6 +115,118 @@ class GroupPhotoService
     }
 
     /**
+     * Re-apply the latest watermark banner onto an existing stored group photo.
+     *
+     * Because raw un-watermarked originals are not kept on disk, the bottom
+     * legacy banner zone (18% height, min 110px) is fully covered with an
+     * opaque panel and the original upload timestamp is preserved.
+     */
+    public function rewatermarkExisting(SimaksiRegistration $registration): bool
+    {
+        $oldPath = $registration->group_photo_path;
+        if (! $oldPath || ! Storage::disk($this->disk)->exists($oldPath)) {
+            return false;
+        }
+
+        $fullOldPath = Storage::disk($this->disk)->path($oldPath);
+        $image = $this->loadImageFile($fullOldPath);
+
+        if (! $image) {
+            throw new \RuntimeException("Gagal membaca berkas foto regu {$registration->registration_code}: {$oldPath}");
+        }
+
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $originalTime = $registration->group_photo_uploaded_at ?? Carbon::now();
+
+        $this->applyWatermark($image, $width, $height, $registration, $originalTime, true);
+
+        $dir = dirname($oldPath);
+        if ($dir === '.' || $dir === '') {
+            $dir = 'group_photos/'.Carbon::parse($originalTime)->format('Y/m');
+        }
+        if (! Storage::disk($this->disk)->exists($dir)) {
+            Storage::disk($this->disk)->makeDirectory($dir);
+        }
+
+        $cleanCode = preg_replace('/[^A-Za-z0-9_-]/', '', $registration->registration_code);
+        $fileName = $cleanCode.'_'.time().'_'.Str::lower(Str::random(4)).'.webp';
+        $relativeNewPath = $dir.'/'.$fileName;
+        $fullNewPath = Storage::disk($this->disk)->path($relativeNewPath);
+
+        $saved = imagewebp($image, $fullNewPath, 82);
+        imagedestroy($image);
+
+        if (! $saved) {
+            throw new \RuntimeException("Gagal menyimpan hasil regenerate foto regu {$registration->registration_code}.");
+        }
+
+        $registration->update([
+            'group_photo_path' => $relativeNewPath,
+        ]);
+
+        if ($oldPath !== $relativeNewPath && Storage::disk($this->disk)->exists($oldPath)) {
+            Storage::disk($this->disk)->delete($oldPath);
+        }
+
+        return true;
+    }
+
+    /**
+     * Re-watermark all existing group photos (or a single registration code).
+     *
+     * @return array{total: int, processed: int, missing: int, failed: int, errors: list<string>}
+     */
+    public function rewatermarkAll(?string $code = null, bool $dryRun = false): array
+    {
+        $query = SimaksiRegistration::query()->whereNotNull('group_photo_path');
+
+        if ($code !== null && trim($code) !== '') {
+            $query->where('registration_code', strtoupper(trim($code)));
+        }
+
+        $registrations = $query->orderBy('id')->get();
+
+        $stats = [
+            'total' => $registrations->count(),
+            'processed' => 0,
+            'missing' => 0,
+            'failed' => 0,
+            'errors' => [],
+        ];
+
+        foreach ($registrations as $reg) {
+            $exists = $reg->group_photo_path && Storage::disk($this->disk)->exists($reg->group_photo_path);
+
+            if (! $exists) {
+                $stats['missing']++;
+
+                continue;
+            }
+
+            if ($dryRun) {
+                $stats['processed']++;
+
+                continue;
+            }
+
+            try {
+                if ($this->rewatermarkExisting($reg)) {
+                    $stats['processed']++;
+                } else {
+                    $stats['missing']++;
+                }
+            } catch (\Throwable $e) {
+                $stats['failed']++;
+                $stats['errors'][] = "{$reg->registration_code}: {$e->getMessage()}";
+                Log::warning("Gagal regenerate watermark foto regu {$reg->registration_code}: ".$e->getMessage());
+            }
+        }
+
+        return $stats;
+    }
+
+    /**
      * Draw professional watermark banner with SAMSARA branding on the bottom of the image.
      *
      * Layout (bottom banner, 2-panel):
@@ -124,18 +237,34 @@ class GroupPhotoService
      *  │                              │  ✔ MANIFEST TERVALIDASI RESMI        │
      *  └──────────────────────────────────────────────────────────────────────┘
      */
-    protected function applyWatermark(&$image, int $width, int $height, SimaksiRegistration $registration): void
-    {
+    protected function applyWatermark(
+        &$image,
+        int $width,
+        int $height,
+        SimaksiRegistration $registration,
+        ?\DateTimeInterface $uploadedAt = null,
+        bool $coverLegacyBanner = false
+    ): void {
         // --- Sizing ---
-        $accentH      = max(4, (int) round($width / 280));
-        $bannerHeight = max(110, min((int) round($height * 0.18), (int) round($width * 0.155)));
-        $startY       = $height - $bannerHeight;
-        $contentTop   = $startY + $accentH;
-        $contentH     = $bannerHeight - $accentH;
+        $accentH = max(4, (int) round($width / 280));
+        if ($coverLegacyBanner) {
+            $detectedStartY = $this->detectLegacyBannerStartY($image, $width, $height);
+            $fallbackHeight = min($height, max(110, (int) round($height * 0.18)) + 2);
+            $startY         = $detectedStartY ?? ($height - $fallbackHeight);
+            $bannerHeight   = $height - $startY;
+        } else {
+            $bannerHeight = max(110, min((int) round($height * 0.18), (int) round($width * 0.155)));
+            $startY       = $height - $bannerHeight;
+        }
+        $contentTop = $startY + $accentH;
+        $contentH   = $bannerHeight - $accentH;
 
         // --- Colours ---
-        $bgDark    = imagecolorallocatealpha($image, 8, 10, 16, 18);    // ~86 % opaque near-black
-        $bgPanel   = imagecolorallocatealpha($image, 22, 28, 39, 14);   // subtle elevated brand panel
+        // Use fully opaque background when replacing an existing banner so old text cannot bleed through.
+        $darkAlpha  = $coverLegacyBanner ? 0 : 18;
+        $panelAlpha = $coverLegacyBanner ? 0 : 14;
+        $bgDark    = imagecolorallocatealpha($image, 8, 10, 16, $darkAlpha);
+        $bgPanel   = imagecolorallocatealpha($image, 22, 28, 39, $panelAlpha);
         $orange    = imagecolorallocate($image, 255, 85, 30);
         $orangeDim = imagecolorallocate($image, 160, 48, 12);
         $white     = imagecolorallocate($image, 255, 255, 255);
@@ -165,7 +294,8 @@ class GroupPhotoService
         $reg         = $registration->registration_code;
         $leaderName  = strtoupper($registration->leader_name);
         $totalPeople = (int) $registration->total_climbers;
-        $timestamp   = Carbon::now()->translatedFormat('d M Y, H:i') . ' WIB';
+        $timeSource  = $uploadedAt ? Carbon::instance($uploadedAt) : Carbon::now();
+        $timestamp   = $timeSource->translatedFormat('d M Y, H:i') . ' WIB';
 
         $infoLine1 = "REG: {$reg}  •  KETUA: {$leaderName} ({$totalPeople} PENDAKI)";
         $infoLine2 = "WAKTU: {$timestamp}";
@@ -316,26 +446,9 @@ class GroupPhotoService
         }
 
         foreach ($candidates as $path) {
-            if (! is_file($path)) {
-                continue;
-            }
+            $img = $this->loadImageFile($path);
 
-            $mime = @mime_content_type($path) ?: '';
-            $img = match ($mime) {
-                'image/png' => @imagecreatefrompng($path),
-                'image/jpeg', 'image/jpg' => @imagecreatefromjpeg($path),
-                'image/webp' => @imagecreatefromwebp($path),
-                default => null,
-            };
-
-            if (! $img) {
-                $raw = @file_get_contents($path);
-                if ($raw !== false) {
-                    $img = @imagecreatefromstring($raw);
-                }
-            }
-
-            if ($img instanceof \GdImage) {
+            if ($img) {
                 imagealphablending($img, false);
                 imagesavealpha($img, true);
 
@@ -344,6 +457,70 @@ class GroupPhotoService
         }
 
         return null;
+    }
+
+    /**
+     * Detect the top Y coordinate of an existing orange watermark accent line
+     * in the bottom region of an image so regeneration replaces it cleanly
+     * without leaving a double orange bar.
+     */
+    protected function detectLegacyBannerStartY(\GdImage $image, int $width, int $height): ?int
+    {
+        $scanFromY = max(0, (int) round($height * 0.70));
+        $scanToY   = max($scanFromY, $height - 60);
+        $sampleStep = max(1, (int) round($width / 40));
+        $startX     = (int) round($width * 0.1);
+        $endX       = (int) round($width * 0.9);
+
+        for ($y = $scanFromY; $y <= $scanToY; $y++) {
+            $hits = 0;
+            $samples = 0;
+
+            for ($x = $startX; $x <= $endX; $x += $sampleStep) {
+                $rgb = imagecolorat($image, $x, $y);
+                $r = ($rgb >> 16) & 0xFF;
+                $g = ($rgb >> 8) & 0xFF;
+                $b = $rgb & 0xFF;
+
+                $samples++;
+                if ($r >= 210 && $g >= 45 && $g <= 130 && $b <= 75) {
+                    $hits++;
+                }
+            }
+
+            if ($samples > 0 && ($hits / $samples) >= 0.80) {
+                return $y;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Load a GD image resource from a local file path (PNG, JPEG, WebP, or string fallback).
+     */
+    protected function loadImageFile(string $path): ?\GdImage
+    {
+        if (! is_file($path)) {
+            return null;
+        }
+
+        $mime = @mime_content_type($path) ?: '';
+        $img = match ($mime) {
+            'image/png' => @imagecreatefrompng($path),
+            'image/jpeg', 'image/jpg' => @imagecreatefromjpeg($path),
+            'image/webp' => @imagecreatefromwebp($path),
+            default => null,
+        };
+
+        if (! $img) {
+            $raw = @file_get_contents($path);
+            if ($raw !== false) {
+                $img = @imagecreatefromstring($raw);
+            }
+        }
+
+        return $img instanceof \GdImage ? $img : null;
     }
 
     /**

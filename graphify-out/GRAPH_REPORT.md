@@ -1,17 +1,17 @@
 # Graph Report - SAMSARA  (2026-12-27)
 
 ## Corpus Check
-- 262 files · ~213,919 words
+- 263 files · ~214,731 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 30 file(s) not represented in the graph (top: (none) 17, .css 3, .example 2)
 
 ## Summary
-- 2832 nodes · 5303 edges · 255 communities (59 shown, 196 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 147 edges (avg confidence: 0.85)
+- 2840 nodes · 5326 edges · 249 communities (59 shown, 190 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 148 edges (avg confidence: 0.85)
 - Token cost: 12,500 input · 3,400 output
 
 ## Graph Freshness
-- Built from commit: `3bd45d8c`
+- Built from commit: `a8a9c1ab`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,32 +23,32 @@
 - web.php
 - SimaksiRegistration
 - Ojek Dispatch & Logistics
-- .get
+- ThermalReceiptService
 - Illuminate\Support\Facades\Schema
-- Carbon\Carbon
+- TestCase
 - .log
-- SimaksiCheckpoint
 - Illuminate\Database\Eloquent\Relations\BelongsTo
+- InventoryItem
 - f
 - ce
 - ee
 - music.js
 - SeoMetadataService
-- OrderNotificationController.php
+- ReportController
 - Controller
 - a
 - User
 - POS Cashier & Expense Tracking
 - POS Cashier & Expense Tracking
-- PosService.php
+- ge
 - Financial Reports & Analytics
 - N
 - AppController
 - be
 - l
-- we
+- ue
 - POS Cashier & Expense Tracking
-- DigitalTicketAndPdfDownloadTest
+- BookingAntiFraudTest
 - Audit Logs & Governance
 - Automated Test Suite (34)
 - AppSetting
@@ -57,7 +57,7 @@
 - WhatsAppResult
 - je
 - ze
-- AppServiceProvider.php
+- .get
 - POS Cashier & Expense Tracking
 - Database Schema & Table Migrations (43)
 - Database Schema & Table Migrations (44)
@@ -65,7 +65,7 @@
 - Database Schema & Table Migrations (46)
 - Ranger Checkpoints & Mountain Radar
 - le
-- RoleMiddleware Module
+- TariffAndVehicleReservationTest
 - ke
 - POS Cashier & Expense Tracking
 - Database Schema & Table Migrations (53)
@@ -81,7 +81,7 @@
 - SIMAKSI Registration & Verification
 - public/assets/js/data.js Module
 - SIMAKSI Registration & Verification
-- PublicSimaksiController.php
+- .getExpeditionProfile
 - Vr
 - POS Cashier & Expense Tracking
 - POS Cashier & Expense Tracking
@@ -114,12 +114,12 @@
 - print_expense_voucher.blade.php
 - receipt.blade.php
 - portal/index.blade.php
-- ProductionPreflightCommand.php
+- GroupPhotoService
 - SimaksiService.php
 - Q
 - p
 - sr
-- wt
+- UserManagementController.php
 - cr
 - pr
 - SimaksiController
@@ -128,15 +128,14 @@
 - ar
 - ht
 - pe
-- _
+- e
 - zt
 - x
 - manifest.json
-- ResetSimulationDataCommand.php
 - fe
 - te
 - xe
-- ye
+- Navigation.php
 - gr
 - j
 - ve
@@ -148,7 +147,7 @@
 - R
 - .encodeLayers
 - it
-- ot
+- xt
 - se
 - at
 - m
@@ -158,39 +157,39 @@
 - ae
 - b
 - dt
-- ReportController
-- BookingAntiFraudTest
+- T
+- OjekManagementAndVoucherTest
 - PosController
 - y
+- GoLiveHardeningTest.php
 - .encode
-- mt
+- _
 - tt
 - Nr
 - GatekeeperScannerAuditTest
-- Navigation.php
+- CashierDeskController
 - QuotaController
 - ct
 - fr
 - he
 - TicketLookupOwnershipTest
 - er
-- Audit & Uji Kelayakan Go-Live — SAMSARA
+- UserFactory.php
 - O
-- OjekManagementAndVoucherTest
-- GroupPhotoService
+- SeoAndAiDiscoveryTest
+- SimaksiProductionReadinessTest
 - E
 - kt
-- xt
+- InspectionTemplateController.php
 - wt
-- Money
+- AppServiceProvider.php
 - ThermalBluetoothPrintTest.php
 - 2026_11_22_024958_add_medical_conditions_to_simaksi_tables.php
 - 2026_11_24_100000_revamp_four_level_roles_and_gate_inspection.php
 - currency-input.js
 - ut
 - sw.js
-- UserFactory.php
-- Rr
+- BasecampLocationAndQrScanValidationTest
 - 2026_11_24_120000_add_payment_due_at_to_simaksi_registrations_table.php
 - .setHints
 - Icons
@@ -214,13 +213,8 @@
 - DashboardController
 - OrderNotificationFeedTest
 - hyperframes.json
-- SamsaraManagementSeeder.php
 - Qe
 - scripts
-- CashDrawerAndOperationalExpenseTest
-- I
-- PwaManagementTest
-- bootstrap/app.php
 - HyperFrames Composition Project
 - HyperFrames Composition Project
 - StateStore
@@ -247,10 +241,10 @@
 ## Surprising Connections (you probably didn't know these)
 - `Tinggi / Sedang (sudah diperbaiki)` --references--> `SanitizeCurrencyInputs`  [INFERRED]
   docs/AUDIT-KELAYAKAN-GO-LIVE.md → app/Http/Middleware/SanitizeCurrencyInputs.php
-- `Kritis (sudah diperbaiki)` --references--> `DatabaseSeeder`  [INFERRED]
-  docs/AUDIT-KELAYAKAN-GO-LIVE.md → database/seeders/DatabaseSeeder.php
 - `Kritis (sudah diperbaiki)` --references--> `SamsaraManagementSeeder`  [INFERRED]
   docs/AUDIT-KELAYAKAN-GO-LIVE.md → database/seeders/SamsaraManagementSeeder.php
+- `Kritis (sudah diperbaiki)` --references--> `DatabaseSeeder`  [INFERRED]
+  docs/AUDIT-KELAYAKAN-GO-LIVE.md → database/seeders/DatabaseSeeder.php
 - `Kritis (sudah diperbaiki)` --references--> `SuperAdminSeeder`  [INFERRED]
   docs/AUDIT-KELAYAKAN-GO-LIVE.md → database/seeders/SuperAdminSeeder.php
 - `BasecampLocationAndQrScanValidationTest` --references--> `User`  [EXTRACTED]
@@ -263,15 +257,19 @@
 - **Expedition Production Stack & Architecture** — readme_samsara_expedition, readme_redis_architecture, readme_production_deployment [INFERRED 0.85]
 - **SAMSARA End-to-End Mountaineering Permit Flow** — prd_portal_pendakian_samsara_simaksi_service, prd_portal_pendakian_samsara_pos_cashier, prd_portal_pendakian_samsara_gate_checkin, prd_portal_pendakian_samsara_trash_deposit [INFERRED 0.95]
 
-## Communities (255 total, 196 thin omitted)
+## Communities (249 total, 190 thin omitted)
+
+### Community 0 - "GateCheckInController"
+Cohesion: 0.14
+Nodes (3): GateCheckInController, RangerCheckpointController, CheckpointTrackingService
 
 ### Community 1 - "Medical Conditions Schema & Migration"
 Cohesion: 0.18
 Nodes (12): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#1}(), {closure#2}() (+4 more)
 
 ### Community 2 - "Illuminate\Http\Request"
-Cohesion: 0.13
-Nodes (3): CashierDeskController, OperationalExpenseController, PublicSimaksiController
+Cohesion: 0.14
+Nodes (3): AuthController, OperationalExpenseController, PublicSimaksiController
 
 ### Community 3 - "Frontend Tooling & Dependencies"
 Cohesion: 0.12
@@ -281,32 +279,28 @@ Nodes (19): devDependencies, axios@^1.11.0, concurrently@^9.0.1, laravel-vite-pl
 Cohesion: 0.08
 Nodes (4): SimaksiRegistration, CheckInService, GateFlowService, NotificationService
 
-### Community 7 - ".get"
-Cohesion: 0.06
-Nodes (7): {closure#7}(), BookingGuardService, ThermalReceiptService, BasecampLocationAndQrScanValidationTest, SeoAndAiDiscoveryTest, SimaksiProductionReadinessTest, TariffAndVehicleReservationTest
-
 ### Community 8 - "Illuminate\Support\Facades\Schema"
 Cohesion: 0.10
 Nodes (6): {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}(), {closure#2}(), {closure#1}()
 
-### Community 9 - "Carbon\Carbon"
-Cohesion: 0.07
-Nodes (8): ClimberMember, DailyQuota, InventoryItem, ExampleTest, ManagementRouteSmokeTest, ResetSimulationDataCommandTest, SimaksiMedicalAndKtpPurgeTest, TestCase
+### Community 9 - "TestCase"
+Cohesion: 0.06
+Nodes (7): ClimberMember, ExampleTest, ManagementRouteSmokeTest, PwaManagementTest, ResetSimulationDataCommandTest, SimaksiMedicalAndKtpPurgeTest, TestCase
 
 ### Community 10 - ".log"
-Cohesion: 0.09
-Nodes (16): AuthController, {closure#1}(), UserManagementController, {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#3}() (+8 more)
-
-### Community 11 - "SimaksiCheckpoint"
-Cohesion: 0.16
-Nodes (3): RangerCheckpointController, SimaksiCheckpoint, CheckpointTrackingService
-
-### Community 12 - "Illuminate\Database\Eloquent\Relations\BelongsTo"
 Cohesion: 0.06
-Nodes (9): AuditLog, OjekSettlement, OjekTrip, OperationalExpense, PosOrder, PosOrderItem, RentalRecord, TrailCondition (+1 more)
+Nodes (21): {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#1}(), {closure#3}() (+13 more)
+
+### Community 11 - "Illuminate\Database\Eloquent\Relations\BelongsTo"
+Cohesion: 0.05
+Nodes (12): AuditLog, DailyQuota, OjekDriver, OjekSettlement, OjekTrip, OperationalExpense, PosOrder, PosOrderItem (+4 more)
+
+### Community 12 - "InventoryItem"
+Cohesion: 0.17
+Nodes (3): InventoryItem, OjekService, PosService
 
 ### Community 15 - "ee"
-Cohesion: 0.05
+Cohesion: 0.06
 Nodes (4): bt, ee, ne, rt
 
 ### Community 16 - "music.js"
@@ -314,11 +308,11 @@ Cohesion: 0.05
 Nodes (34): bass, buf, chords, fs, L, N, nBars, Rch (+26 more)
 
 ### Community 19 - "Controller"
-Cohesion: 0.08
-Nodes (5): Controller, AuditLogController, SimaksiInspectionItem, AuditService, OjekService
+Cohesion: 0.11
+Nodes (4): Controller, AuditLogController, TariffSettingController, AuditService
 
 ### Community 21 - "User"
-Cohesion: 0.13
+Cohesion: 0.15
 Nodes (4): {closure#3}(), {closure#2}(), {closure#3}(), User
 
 ### Community 22 - "POS Cashier & Expense Tracking"
@@ -329,9 +323,9 @@ Nodes (8): description, keywords, license, minimum-stability, name, prefer-stabl
 Cohesion: 0.22
 Nodes (9): scripts, dev, post-autoload-dump, post-create-project-cmd, post-root-package-install, post-update-cmd, pre-package-uninstall, setup (+1 more)
 
-### Community 24 - "PosService.php"
-Cohesion: 0.10
-Nodes (6): {closure#1}(), {closure#1}(), {closure#4}(), {closure#1}(), CodeGenerator, GoLiveHardeningTest
+### Community 28 - "be"
+Cohesion: 0.07
+Nodes (3): be, ot, st
 
 ### Community 31 - "POS Cashier & Expense Tracking"
 Cohesion: 0.25
@@ -352,6 +346,10 @@ Nodes (7): pestphp/pest-plugin, php-http/discovery, config, allow-plugins, optim
 ### Community 38 - "WhatsAppResult"
 Cohesion: 0.08
 Nodes (8): SendWhatsAppMessage, FonnteDriver, LogDriver, WablasDriver, WebhookDriver, WhatsAppGateway, WhatsAppManager, WhatsAppResult
+
+### Community 40 - "ze"
+Cohesion: 0.06
+Nodes (3): we, ye, ze
 
 ### Community 42 - "POS Cashier & Expense Tracking"
 Cohesion: 0.33
@@ -405,21 +403,21 @@ Nodes (4): management.partials.order_notifications_bell, management.partials.ord
 Cohesion: 0.20
 Nodes (9): portal.partials.booking, portal.partials.bottom-nav, portal.partials.header, portal.partials.home, portal.partials.seo-head, portal.partials.services, portal.partials.telemetry, portal.partials.waypoints (+1 more)
 
-### Community 109 - "ProductionPreflightCommand.php"
-Cohesion: 0.08
-Nodes (5): ExpireUnpaidSimaksiCommand, ProductionPreflightCommand, PurgeCompletedKtpCommand, PurgeExpiredGroupPhotosCommand, ResetSimulationDataCommand
+### Community 109 - "GroupPhotoService"
+Cohesion: 0.06
+Nodes (7): ExpireUnpaidSimaksiCommand, ProductionPreflightCommand, PurgeCompletedKtpCommand, PurgeExpiredGroupPhotosCommand, ResetSimulationDataCommand, RewatermarkGroupPhotosCommand, GroupPhotoService
 
 ### Community 110 - "SimaksiService.php"
-Cohesion: 0.13
-Nodes (4): WhatsAppController, WhatsappMessage, {closure#6}(), WhatsAppNotifier
+Cohesion: 0.10
+Nodes (4): WhatsAppController, WhatsappMessage, WhatsAppNotifier, DigitalTicketAndPdfDownloadTest
 
 ### Community 111 - "Q"
 Cohesion: 0.11
 Nodes (3): dr, Q, Z
 
-### Community 123 - "_"
-Cohesion: 0.13
-Nodes (8): _, d, e(), K, n(), r(), s, t()
+### Community 123 - "e"
+Cohesion: 0.14
+Nodes (6): d, e(), n(), r(), t(), yt
 
 ### Community 126 - "manifest.json"
 Cohesion: 0.11
@@ -430,32 +428,32 @@ Cohesion: 0.12
 Nodes (4): Barcode, QrCode, ExampleTest, QrCodeMatrixTest
 
 ### Community 137 - "Vr"
-Cohesion: 0.18
-Nodes (3): ir(), or, rr()
+Cohesion: 0.12
+Nodes (4): ir(), or, rr(), Rr
 
 ### Community 138 - "lt"
 Cohesion: 0.12
 Nodes (3): jt, Jt(), lt
 
 ### Community 141 - ".encodeLayers"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (4): c, encode(), Ir, Xr
 
-### Community 161 - "tt"
+### Community 160 - "_"
 Cohesion: 0.12
-Nodes (3): de, nt, tt
+Nodes (5): _, I, K, s, tr
 
-### Community 171 - "Audit & Uji Kelayakan Go-Live — SAMSARA"
-Cohesion: 0.22
-Nodes (8): A. Skor Fitur (0–10), Audit & Uji Kelayakan Go-Live — SAMSARA, B. Skor Kelayakan Deploy (0–100), C. Temuan & Status Perbaikan, D. Prosedur Uji Kelayakan di Server, Gap tersisa (belum diperbaiki, perlu keputusan), Skor Akhir, Tinggi / Sedang (sudah diperbaiki)
+### Community 171 - "UserFactory.php"
+Cohesion: 0.08
+Nodes (13): UserFactory, DatabaseSeeder, SamsaraManagementSeeder, SuperAdminSeeder, A. Skor Fitur (0–10), Audit & Uji Kelayakan Go-Live — SAMSARA, B. Skor Kelayakan Deploy (0–100), C. Temuan & Status Perbaikan (+5 more)
 
 ### Community 178 - "wt"
 Cohesion: 0.10
 Nodes (3): mt, pt, wt
 
-### Community 179 - "Money"
-Cohesion: 0.18
-Nodes (5): format_nominal(), parse_rupiah(), rupiah(), Money, IndonesianCurrencyFormattingTest
+### Community 179 - "AppServiceProvider.php"
+Cohesion: 0.06
+Nodes (11): RoleMiddleware, SanitizeCurrencyInputs, AppServiceProvider, {closure#1}(), format_nominal(), parse_rupiah(), rupiah(), Money (+3 more)
 
 ### Community 181 - "2026_11_22_024958_add_medical_conditions_to_simaksi_tables.php"
 Cohesion: 0.29
@@ -470,16 +468,12 @@ Cohesion: 0.48
 Nodes (4): bindCurrencyInput(), formatInputElement(), initCurrencyInputs(), setCurrencyInputValue()
 
 ### Community 189 - ".setHints"
-Cohesion: 0.26
+Cohesion: 0.29
 Nodes (3): constructor(), gt, lr
 
 ### Community 229 - "hyperframes.json"
 Cohesion: 0.20
 Nodes (9): authoringSkill, media, autoProxy, paths, assets, blocks, components, registry (+1 more)
-
-### Community 230 - "SamsaraManagementSeeder.php"
-Cohesion: 0.29
-Nodes (4): DatabaseSeeder, SamsaraManagementSeeder, SuperAdminSeeder, Kritis (sudah diperbaiki)
 
 ### Community 232 - "scripts"
 Cohesion: 0.22
@@ -503,23 +497,23 @@ Nodes (4): A. "Peta Gosip" (rekomendasi), B. "Grup WA Geng Muncak", C. "Irisan G
 
 ## Knowledge Gaps
 - **66 isolated node(s):** `management.partials.order_notifications_bell`, `management.partials.order_notifications_script`, `management.partials.proof_modal`, `management.partials.head`, `management.partials.thermal_bt` (+61 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1149 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **196 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1150 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **190 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `_` connect `_` to `fe`, `te`, `xe`, `ye`, `gr`, `j`, `ve`, `Vr`, `lt`, `w`, `R`, `.encodeLayers`, `ce`, `ee`, `f`, `at`, `it`, `m`, `a`, `me`, `ae`, `b`, `dt`, `se`, `N`, `wr`, `be`, `l`, `we`, `y`, `.encode`, `tt`, `Nr`, `mt`, `ct`, `fr`, `he`, `je`, `er`, `ze`, `O`, `E`, `kt`, `le`, `ke`, `wt`, `xt`, `ut`, `Rr`, `.setHints`, `Vr`, `ot`, `Qe`, `I`, `Q`, `p`, `sr`, `wt`, `cr`, `pr`, `ft`, `et`, `ar`, `ht`, `pe`, `zt`, `x`?**
-  _High betweenness centrality (0.187) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `fe`, `te`, `xe`, `gr`, `j`, `ve`, `Vr`, `lt`, `w`, `R`, `.encodeLayers`, `ce`, `ee`, `f`, `at`, `it`, `m`, `a`, `me`, `ae`, `b`, `dt`, `ge`, `N`, `T`, `be`, `l`, `ue`, `y`, `.encode`, `tt`, `Nr`, `ct`, `fr`, `he`, `je`, `er`, `ze`, `O`, `E`, `kt`, `le`, `ke`, `wt`, `ut`, `.setHints`, `Vr`, `xt`, `se`, `Qe`, `wr`, `Q`, `p`, `sr`, `cr`, `pr`, `ft`, `et`, `ar`, `ht`, `pe`, `e`, `zt`, `x`?**
+  _High betweenness centrality (0.169) - this node is a cross-community bridge._
 - **What connects `management.partials.order_notifications_bell`, `management.partials.order_notifications_script`, `management.partials.proof_modal` to the rest of the system?**
   _66 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `GateCheckInController` be split into smaller, more focused modules?**
+  _Cohesion score 0.14210526315789473 - nodes in this community are weakly interconnected._
+- **Why does `SimaksiRegistration` connect `SimaksiRegistration` to `GateCheckInController`, `Illuminate\Http\Request`, `Navigation.php`, `ThermalReceiptService`, `TestCase`, `.log`, `Illuminate\Database\Eloquent\Relations\BelongsTo`, `InventoryItem`, `Controller`, `FourLevelAccessAndGateFlowTest`, `AppSetting`, `GatekeeperScannerAuditTest`, `TicketLookupOwnershipTest`, `ThermalBluetoothPrintTest.php`, `.getExpeditionProfile`, `OrderNotificationFeedTest`, `GroupPhotoService`, `SimaksiService.php`, `SimaksiController`, `ResetSimulationDataCommand.php`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `Illuminate\Http\Request` be split into smaller, more focused modules?**
-  _Cohesion score 0.13230769230769232 - nodes in this community are weakly interconnected._
-- **Why does `SimaksiRegistration` connect `SimaksiRegistration` to `GateCheckInController`, `Illuminate\Http\Request`, `.get`, `Carbon\Carbon`, `SimaksiCheckpoint`, `Illuminate\Database\Eloquent\Relations\BelongsTo`, `OrderNotificationController.php`, `Controller`, `FourLevelAccessAndGateFlowTest`, `PosService.php`, `DigitalTicketAndPdfDownloadTest`, `AppSetting`, `Navigation.php`, `GatekeeperScannerAuditTest`, `TicketLookupOwnershipTest`, `ThermalBluetoothPrintTest.php`, `PublicSimaksiController.php`, `OrderNotificationFeedTest`, `SimaksiService.php`, `SimaksiController`, `ResetSimulationDataCommand.php`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _Cohesion score 0.13846153846153847 - nodes in this community are weakly interconnected._
+- **Why does `User` connect `User` to `Navigation.php`, `ThermalReceiptService`, `TestCase`, `Illuminate\Database\Eloquent\Relations\BelongsTo`, `InventoryItem`, `Controller`, `FourLevelAccessAndGateFlowTest`, `Financial Reports & Analytics`, `OjekManagementAndVoucherTest`, `Automated Test Suite (34)`, `GatekeeperScannerAuditTest`, `UserFactory.php`, `AppServiceProvider.php`, `ThermalBluetoothPrintTest.php`, `BasecampLocationAndQrScanValidationTest`, `.getExpeditionProfile`, `TektokCampAndCheckpointTrackingTest`, `DashboardController`, `OrderNotificationFeedTest`, `GroupPhotoService`, `SimaksiService.php`, `UserManagementController.php`, `SuperadminDeleteSimaksiTest`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `Frontend Tooling & Dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.11857707509881422 - nodes in this community are weakly interconnected._
-- **Why does `sr` connect `sr` to `ve`, `Qe`, `er`, `O`, `b`, `ar`, `pe`, `_`, `.getHeight`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Should `web.php` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._

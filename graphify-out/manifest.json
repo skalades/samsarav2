@@ -570,9 +570,9 @@
     "semantic_hash": "56638ada2cfe03fe287a3105b0bce1a8"
   },
   "app/Services/GroupPhotoService.php": {
-    "mtime": 1798381090.7658722,
-    "seen": 1798381133.3374462,
-    "ast_hash": "3b43cd6ab8e662a5da9d00be99daa4f8",
+    "mtime": 1798382048.0724204,
+    "seen": 1798382075.9948788,
+    "ast_hash": "96b33b2e465610fb77117897cdeba542",
     "semantic_hash": ""
   },
   "app/Services/NotificationService.php": {
@@ -3207,6 +3207,12 @@
     "mtime": 1795541258.1777701,
     "seen": 1798289300.1368647,
     "ast_hash": "6bd28c42aeeffb8d12d23c82dac2e5df",
+    "semantic_hash": ""
+  },
+  "app/Console/Commands/RewatermarkGroupPhotosCommand.php": {
+    "mtime": 1798381909.789758,
+    "seen": 1798381952.8063428,
+    "ast_hash": "6a167ad73228bb84f57ef701de852e27",
     "semantic_hash": ""
   },
   "package-lock.json": {
