@@ -117,36 +117,39 @@ class GroupPhotoService
      * Draw professional watermark banner with SAMSARA branding on the bottom of the image.
      *
      * Layout (bottom banner, 2-panel):
-     *  ┌─────────────────────────────────────────────────────────────────────┐
-     *  │ ░ ACCENT LINE (orange) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
-     *  │  [LOGO PANEL]  │  [INFO PANEL]                                      │
-     *  │   SAMSARA      │  REG: xxx  KETUA: yyy                              │
-     *  │   ⛰ MTN NAME  │  WAKTU: ...  MANIFEST TERVALIDASI                 │
-     *  └─────────────────────────────────────────────────────────────────────┘
+     *  ┌──────────────────────────────────────────────────────────────────────┐
+     *  │ ░ ACCENT LINE (orange) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+     *  │  [LOGO]  SAMSARA EXPEDITION  │  REG: xxx  •  KETUA: yyy (N PENDAKI) │
+     *  │          ▲ GUNUNG CIKURAY    │  WAKTU: ...                          │
+     *  │                              │  ✔ MANIFEST TERVALIDASI RESMI        │
+     *  └──────────────────────────────────────────────────────────────────────┘
      */
     protected function applyWatermark(&$image, int $width, int $height, SimaksiRegistration $registration): void
     {
         // --- Sizing ---
-        $bannerHeight = max(110, (int) round($height * 0.18));
+        $accentH      = max(4, (int) round($width / 280));
+        $bannerHeight = max(110, min((int) round($height * 0.18), (int) round($width * 0.155)));
         $startY       = $height - $bannerHeight;
+        $contentTop   = $startY + $accentH;
+        $contentH     = $bannerHeight - $accentH;
 
         // --- Colours ---
-        $bgDark    = imagecolorallocatealpha($image, 8, 10, 16, 20);   // ~92 % opaque near-black
-        $bgPanel   = imagecolorallocatealpha($image, 20, 25, 35, 30);  // slightly lighter panel bg
+        $bgDark    = imagecolorallocatealpha($image, 8, 10, 16, 18);    // ~86 % opaque near-black
+        $bgPanel   = imagecolorallocatealpha($image, 22, 28, 39, 14);   // subtle elevated brand panel
         $orange    = imagecolorallocate($image, 255, 85, 30);
-        $orangeDim = imagecolorallocate($image, 180, 55, 15);
+        $orangeDim = imagecolorallocate($image, 160, 48, 12);
         $white     = imagecolorallocate($image, 255, 255, 255);
         $offWhite  = imagecolorallocate($image, 220, 225, 232);
         $emerald   = imagecolorallocate($image, 52, 211, 153);
-        $divider   = imagecolorallocate($image, 60, 70, 90);
+        $divider   = imagecolorallocate($image, 62, 74, 96);
 
         imagealphablending($image, true);
 
         // Full banner background
         imagefilledrectangle($image, 0, $startY, $width, $height, $bgDark);
 
-        // Top accent line (orange, 5 px)
-        imagefilledrectangle($image, 0, $startY, $width, $startY + 5, $orange);
+        // Top accent line (orange)
+        imagefilledrectangle($image, 0, $startY, $width, $contentTop - 1, $orange);
 
         // --- Font paths ---
         $fontBold    = base_path('vendor/dompdf/dompdf/lib/fonts/DejaVuSans-Bold.ttf');
@@ -164,82 +167,267 @@ class GroupPhotoService
         $totalPeople = (int) $registration->total_climbers;
         $timestamp   = Carbon::now()->translatedFormat('d M Y, H:i') . ' WIB';
 
-        $logoLine1 = $expName;
-        $logoLine2 = '⛰ ' . $mountain;
-
         $infoLine1 = "REG: {$reg}  •  KETUA: {$leaderName} ({$totalPeople} PENDAKI)";
         $infoLine2 = "WAKTU: {$timestamp}";
         $infoLine3 = '✔ MANIFEST TERVALIDASI RESMI';
 
+        // --- Load branding logo (uploaded app_logo -> fallback app icon) ---
+        $logo = $this->loadBrandingLogo($expProfile);
+
+        // --- Adaptive brand panel width ---
+        $logoPanelW = (int) round($width * ($logo ? 0.36 : 0.28));
+        $dividerX   = $logoPanelW;
+        $dividerW   = max(2, (int) round($width / 650));
+
+        // Logo panel subtle background
+        imagefilledrectangle($image, 0, $contentTop, $dividerX - 1, $height, $bgPanel);
+
+        // Vertical divider line
+        imagefilledrectangle($image, $dividerX, $contentTop + (int) round($contentH * 0.14), $dividerX + $dividerW - 1, $height - (int) round($contentH * 0.14), $divider);
+
+        $padX = max(14, (int) round($width * 0.018));
+
         if ($hasTtf) {
             // --- Adaptive font sizes ---
-            $base          = max(10, (int) round($width / 90));   // ~15–17 px at 1400 px wide
-            $sizeLogoMain  = $base + 4;
-            $sizeLogoSub   = $base + 1;
-            $sizeInfoMain  = $base + 2;
-            $sizeInfoSub   = $base;
-            $sizeVerify    = $base - 1;
+            $base         = max(10, (int) round($width / 88));   // ~16 px at 1400 px wide
+            $sizeLogoMain = $base + 3;
+            $sizeLogoSub  = max(9, $base - 1);
+            $sizeInfoMain = $base + 2;
+            $sizeInfoSub  = $base;
+            $sizeVerify   = max(9, $base - 1);
 
-            // --- Logo panel width: 28 % of image ---
-            $logoPanelW = (int) round($width * 0.28);
-            $dividerX   = $logoPanelW;
+            // --- Brand panel: logo + text ---
+            $textStartX = $padX;
+            $textMaxW   = $logoPanelW - ($padX * 2);
 
-            // Logo panel subtle background
-            imagefilledrectangle($image, 0, $startY + 6, $dividerX - 1, $height, $bgPanel);
+            if ($logo) {
+                $logoMaxSize = (int) round($contentH * 0.78);
+                [$dstW, $dstH] = $this->fitLogoToBox($logo, $logoMaxSize, $logoMaxSize);
 
-            // Vertical divider line
-            imagefilledrectangle($image, $dividerX, $startY + 6, $dividerX + 2, $height, $divider);
+                $logoGap = max(12, (int) round($width * 0.013));
+                $logoX   = $padX;
+                $logoY   = $contentTop + (int) round(($contentH - $dstH) / 2);
 
-            // --- Logo panel: centred horizontally in $logoPanelW ---
-            $innerPadX = max(14, (int) round($width * 0.015));
+                // Subtle soft plate behind dark-edged logo crest for contrast
+                $showTextBesideLogo = ($logoPanelW - ($logoX + $dstW + $logoGap + $padX)) >= 120;
+                if (! $showTextBesideLogo) {
+                    $logoX = (int) round(($logoPanelW - $dstW) / 2);
+                }
 
-            // Measure logo line 1 to centre it
-            $bb1 = imagettfbbox($sizeLogoMain, 0, $fontBold, $logoLine1);
-            $tw1 = abs($bb1[4] - $bb1[0]);
-            $lx1 = max($innerPadX, (int) round(($logoPanelW - $tw1) / 2));
+                $this->drawLogoImage($image, $logo, $logoX, $logoY, $dstW, $dstH);
+                imagedestroy($logo);
 
-            $bb2 = imagettfbbox($sizeLogoSub, 0, $fontRegular, $logoLine2);
-            $tw2 = abs($bb2[4] - $bb2[0]);
-            $lx2 = max($innerPadX, (int) round(($logoPanelW - $tw2) / 2));
+                if ($showTextBesideLogo) {
+                    $textStartX = $logoX + $dstW + $logoGap;
+                    $textMaxW   = max(80, $logoPanelW - $textStartX - $padX);
+                } else {
+                    $textMaxW = 0;
+                }
+            }
 
-            // Vertical placement (vertically centred in banner)
-            $contentH = $bannerHeight - 6;    // minus accent line
-            $ly1 = $startY + 6 + (int) round($contentH * 0.42);
-            $ly2 = $startY + 6 + (int) round($contentH * 0.76);
+            if ($textMaxW > 0) {
+                $fittedLogoMain = $this->fitFontSize($fontBold, $expName, $sizeLogoMain, 8, $textMaxW);
+                $iconSize       = max(10, (int) round($sizeLogoSub * 1.05));
+                $iconGap        = max(6, (int) round($iconSize * 0.45));
+                $fittedLogoSub  = $this->fitFontSize($fontRegular, $mountain, $sizeLogoSub, 8, max(50, $textMaxW - $iconSize - $iconGap));
 
-            // Orange stroke effect for logo main line (draw bg copy 1 px offset)
-            imagettftext($image, $sizeLogoMain, 0, $lx1 + 1, $ly1 + 1, $orangeDim, $fontBold, $logoLine1);
-            imagettftext($image, $sizeLogoMain, 0, $lx1,     $ly1,     $orange,    $fontBold, $logoLine1);
+                $textBlockW1 = $this->measureTextWidth($fontBold, $fittedLogoMain, $expName);
+                $textBlockW2 = $iconSize + $iconGap + $this->measureTextWidth($fontRegular, $fittedLogoSub, $mountain);
 
-            // Sub line: mountain name (off-white)
-            imagettftext($image, $sizeLogoSub, 0, $lx2, $ly2, $offWhite, $fontRegular, $logoLine2);
+                if ($logo) {
+                    $lx1 = $textStartX;
+                    $lx2 = $textStartX;
+                } else {
+                    $lx1 = max($padX, (int) round(($logoPanelW - $textBlockW1) / 2));
+                    $lx2 = max($padX, (int) round(($logoPanelW - $textBlockW2) / 2));
+                }
+
+                $ly1 = $contentTop + (int) round($contentH * 0.44);
+                $ly2 = $contentTop + (int) round($contentH * 0.69);
+
+                // Orange drop-shadow + main brand title
+                imagettftext($image, $fittedLogoMain, 0, $lx1 + 1, $ly1 + 1, $orangeDim, $fontBold, $expName);
+                imagettftext($image, $fittedLogoMain, 0, $lx1,     $ly1,     $orange,    $fontBold, $expName);
+
+                // Vector mountain peak icon (avoids missing Unicode emoji glyph) + mountain name
+                $iconY = $ly2 - (int) round($iconSize * 0.85);
+                $this->drawMountainIcon($image, $lx2, $iconY, $iconSize, $orange);
+                imagettftext($image, $fittedLogoSub, 0, $lx2 + $iconSize + $iconGap, $ly2, $offWhite, $fontRegular, $mountain);
+            }
 
             // --- Info panel ---
-            $infoPadX = $dividerX + max(16, (int) round($width * 0.018));
+            $infoPadX = $dividerX + $dividerW + max(18, (int) round($width * 0.02));
+            $infoMaxW = max(120, $width - $infoPadX - $padX);
 
-            $iy1 = $startY + 6 + (int) round($contentH * 0.32);
-            $iy2 = $startY + 6 + (int) round($contentH * 0.60);
-            $iy3 = $startY + 6 + (int) round($contentH * 0.86);
+            $fittedInfoMain = $this->fitFontSize($fontBold, $infoLine1, $sizeInfoMain, 9, $infoMaxW);
+            $fittedInfoSub  = $this->fitFontSize($fontRegular, $infoLine2, $sizeInfoSub, 8, $infoMaxW);
+            $fittedVerify   = $this->fitFontSize($fontBold, $infoLine3, $sizeVerify, 8, $infoMaxW);
+
+            $iy1 = $contentTop + (int) round($contentH * 0.34);
+            $iy2 = $contentTop + (int) round($contentH * 0.59);
+            $iy3 = $contentTop + (int) round($contentH * 0.82);
 
             // Line 1: REG + KETUA (white bold)
-            imagettftext($image, $sizeInfoMain, 0, $infoPadX, $iy1, $white, $fontBold, $infoLine1);
+            imagettftext($image, $fittedInfoMain, 0, $infoPadX, $iy1, $white, $fontBold, $infoLine1);
 
             // Line 2: timestamp (off-white regular)
-            imagettftext($image, $sizeInfoSub, 0, $infoPadX, $iy2, $offWhite, $fontRegular, $infoLine2);
+            imagettftext($image, $fittedInfoSub, 0, $infoPadX, $iy2, $offWhite, $fontRegular, $infoLine2);
 
             // Line 3: verification badge (emerald)
-            imagettftext($image, $sizeVerify, 0, $infoPadX, $iy3, $emerald, $fontBold, $infoLine3);
-
+            imagettftext($image, $fittedVerify, 0, $infoPadX, $iy3, $emerald, $fontBold, $infoLine3);
         } else {
             // --- GD built-in font fallback (no TTF) ---
             $px = 14;
-            $sy = $startY + 10;
-            imagestring($image, 5, $px, $sy,       $logoLine1, $orange);
-            imagestring($image, 3, $px, $sy + 22,  $logoLine2, $offWhite);
-            imagestring($image, 4, $px + (int)round($width * 0.28) + 10, $sy,      $infoLine1, $white);
-            imagestring($image, 3, $px + (int)round($width * 0.28) + 10, $sy + 22, $infoLine2, $offWhite);
-            imagestring($image, 3, $px + (int)round($width * 0.28) + 10, $sy + 44, $infoLine3, $emerald);
+            $sy = $contentTop + 12;
+
+            if ($logo) {
+                $logoMaxSize = (int) round($contentH * 0.72);
+                [$dstW, $dstH] = $this->fitLogoToBox($logo, $logoMaxSize, $logoMaxSize);
+                $this->drawLogoImage($image, $logo, $px, $contentTop + (int) round(($contentH - $dstH) / 2), $dstW, $dstH);
+                imagedestroy($logo);
+                $px += $dstW + 12;
+            }
+
+            imagestring($image, 5, $px, $sy, $expName, $orange);
+            $this->drawMountainIcon($image, $px, $sy + 24, 10, $orange);
+            imagestring($image, 3, $px + 15, $sy + 22, $mountain, $offWhite);
+
+            $infoX = $dividerX + $dividerW + 14;
+            imagestring($image, 4, $infoX, $sy, $infoLine1, $white);
+            imagestring($image, 3, $infoX, $sy + 22, $infoLine2, $offWhite);
+            imagestring($image, 3, $infoX, $sy + 44, $infoLine3, $emerald);
         }
+    }
+
+    /**
+     * Load the configured expedition logo image from storage, falling back to app icon.
+     */
+    protected function loadBrandingLogo(array $expProfile): ?\GdImage
+    {
+        $candidates = [];
+
+        if (! empty($expProfile['app_logo']) && Storage::disk($this->disk)->exists($expProfile['app_logo'])) {
+            $candidates[] = Storage::disk($this->disk)->path($expProfile['app_logo']);
+        }
+
+        $fallbackIcon = public_path('assets/icons/icon-512.png');
+        if (is_file($fallbackIcon)) {
+            $candidates[] = $fallbackIcon;
+        }
+
+        foreach ($candidates as $path) {
+            if (! is_file($path)) {
+                continue;
+            }
+
+            $mime = @mime_content_type($path) ?: '';
+            $img = match ($mime) {
+                'image/png' => @imagecreatefrompng($path),
+                'image/jpeg', 'image/jpg' => @imagecreatefromjpeg($path),
+                'image/webp' => @imagecreatefromwebp($path),
+                default => null,
+            };
+
+            if (! $img) {
+                $raw = @file_get_contents($path);
+                if ($raw !== false) {
+                    $img = @imagecreatefromstring($raw);
+                }
+            }
+
+            if ($img instanceof \GdImage) {
+                imagealphablending($img, false);
+                imagesavealpha($img, true);
+
+                return $img;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Calculate proportional logo dimensions constrained within maxW x maxH.
+     *
+     * @return array{0: int, 1: int}
+     */
+    protected function fitLogoToBox(\GdImage $logo, int $maxW, int $maxH): array
+    {
+        $srcW = max(1, imagesx($logo));
+        $srcH = max(1, imagesy($logo));
+        $scale = min($maxW / $srcW, $maxH / $srcH);
+
+        return [
+            max(1, (int) round($srcW * $scale)),
+            max(1, (int) round($srcH * $scale)),
+        ];
+    }
+
+    /**
+     * Composite logo onto canvas preserving alpha transparency.
+     */
+    protected function drawLogoImage(\GdImage $canvas, \GdImage $logo, int $dstX, int $dstY, int $dstW, int $dstH): void
+    {
+        $srcW = imagesx($logo);
+        $srcH = imagesy($logo);
+
+        $resized = imagecreatetruecolor($dstW, $dstH);
+        imagealphablending($resized, false);
+        imagesavealpha($resized, true);
+        $transparent = imagecolorallocatealpha($resized, 0, 0, 0, 127);
+        imagefilledrectangle($resized, 0, 0, $dstW, $dstH, $transparent);
+        imagecopyresampled($resized, $logo, 0, 0, 0, 0, $dstW, $dstH, $srcW, $srcH);
+
+        imagealphablending($canvas, true);
+        imagecopy($canvas, $resized, $dstX, $dstY, 0, 0, $dstW, $dstH);
+        imagedestroy($resized);
+    }
+
+    /**
+     * Draw a crisp vector twin-peak mountain icon so no Unicode emoji font glyph is required.
+     */
+    protected function drawMountainIcon(\GdImage $image, int $x, int $y, int $size, int $color): void
+    {
+        $baseY = $y + $size;
+
+        // Primary tall peak (left-center)
+        $mainPeak = [
+            $x, $baseY,
+            $x + (int) round($size * 0.42), $y + (int) round($size * 0.12),
+            $x + (int) round($size * 0.84), $baseY,
+        ];
+        imagefilledpolygon($image, $mainPeak, $color);
+
+        // Secondary smaller peak (right)
+        $sidePeak = [
+            $x + (int) round($size * 0.48), $baseY,
+            $x + (int) round($size * 0.78), $y + (int) round($size * 0.42),
+            $x + $size + (int) round($size * 0.14), $baseY,
+        ];
+        imagefilledpolygon($image, $sidePeak, $color);
+    }
+
+    /**
+     * Measure rendered TTF text width in pixels.
+     */
+    protected function measureTextWidth(string $font, int $size, string $text): int
+    {
+        $bb = imagettfbbox($size, 0, $font, $text);
+
+        return $bb ? (int) abs($bb[4] - $bb[0]) : 0;
+    }
+
+    /**
+     * Shrink TTF font size down to minSize until text fits within maxWidth.
+     */
+    protected function fitFontSize(string $font, string $text, int $desiredSize, int $minSize, int $maxWidth): int
+    {
+        $size = max($minSize, $desiredSize);
+        while ($size > $minSize && $this->measureTextWidth($font, $size, $text) > $maxWidth) {
+            $size--;
+        }
+
+        return $size;
     }
 
     /**
