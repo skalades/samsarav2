@@ -38,11 +38,21 @@
     {{-- Kartu rombongan --}}
     <x-ui.card>
       <div class="flex items-start gap-4">
-        @if($registration->photoUrl())
-          <a href="{{ $registration->photoUrl() }}" target="_blank" class="shrink-0">
-            <img src="{{ $registration->photoUrl() }}" alt="Foto tim" class="w-24 h-24 sm:w-32 sm:h-24 rounded-xl object-cover ring-1 ring-line">
-          </a>
-        @endif
+        <div class="shrink-0 space-y-1.5">
+          @if($registration->photoUrl())
+            <a href="{{ $registration->photoUrl() }}" target="_blank" class="block">
+              <img src="{{ $registration->photoUrl() }}" alt="Foto tim" class="w-24 h-24 sm:w-32 sm:h-24 rounded-xl object-cover ring-1 ring-line">
+            </a>
+          @else
+            <div class="w-24 h-24 sm:w-32 sm:h-24 rounded-xl bg-raised ring-1 ring-line flex flex-col items-center justify-center text-subtle gap-1">
+              <x-ui.icon name="camera" class="w-5 h-5" />
+              <span class="text-[10px]">Belum ada foto</span>
+            </div>
+          @endif
+          <x-ui.button variant="secondary" size="xs" icon="camera" block onclick="document.getElementById('replaceGroupPhotoModal').classList.remove('hidden')">
+            {{ $registration->photoUrl() ? 'Ganti foto' : 'Unggah foto' }}
+          </x-ui.button>
+        </div>
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="font-display font-bold text-lg text-ink">{{ $registration->leader_name }}</h2>
@@ -194,4 +204,6 @@
     </x-ui.card>
   </div>
 </div>
+
+<x-management.group-photo-modal :registration="$registration" />
 @endsection

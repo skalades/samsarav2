@@ -15,9 +15,18 @@
   @csrf
 
   <div class="rounded-2xl bg-gradient-to-br from-violet-500/15 to-surface ring-1 ring-violet-500/25 p-4 flex items-start gap-3 sm:gap-4">
-    @if($photo)
-      <a href="{{ $photo }}" target="_blank" class="shrink-0"><img src="{{ $photo }}" alt="Foto tim" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover ring-1 ring-line"></a>
-    @endif
+    <div class="shrink-0 space-y-1.5">
+      @if($photo)
+        <a href="{{ $photo }}" target="_blank" class="block"><img src="{{ $photo }}" alt="Foto tim" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover ring-1 ring-line"></a>
+      @else
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-raised ring-1 ring-line flex items-center justify-center text-subtle">
+          <x-ui.icon name="camera" class="w-5 h-5" />
+        </div>
+      @endif
+      <x-ui.button variant="secondary" size="xs" block onclick="document.getElementById('replaceGroupPhotoModal').classList.remove('hidden')">
+        {{ $photo ? 'Ganti foto' : 'Unggah' }}
+      </x-ui.button>
+    </div>
     <div class="min-w-0 flex-1">
       <p class="font-code text-xs text-violet-300">{{ $registration->registration_code }}</p>
       <h1 class="font-display font-bold text-lg sm:text-xl text-ink mt-0.5 truncate">{{ $registration->leader_name }}</h1>
@@ -78,6 +87,8 @@
     </div>
   </div>
 </form>
+
+<x-management.group-photo-modal :registration="$registration" />
 
 @push('scripts')
 <script>

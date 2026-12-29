@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Management;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\SimaksiRegistration;
+use App\Services\AuditService;
+use App\Services\GroupPhotoService;
 use App\Services\SimaksiService;
 use App\Services\TicketPdfService;
 use Illuminate\Http\Request;
@@ -150,6 +152,73 @@ class SimaksiController extends Controller
         }
 
         return Storage::disk($disk)->response($registration->leader_ktp_path);
+    }
+
+    /**
+     * Unggah atau ganti foto regu rombongan oleh pengelola (Superadmin, Kasir, Gatekeeper).
+     * Otomatis dikompres ke WebP, dibubuhi watermark resmi, dan sinkronisasi gate_photo_path.
+     */
+    public function replaceGroupPhoto(Request $request, int $id, GroupPhotoService $photoService)
+    {
+        $request->validate([
+            'group_photo' => 'required|file|mimes:jpg,jpeg,png,webp|max:15360',
+            'reason' => 'nullable|string|max:500',
+        ], [
+            'group_photo.required' => 'Pilih berkas foto regu terlebih dahulu.',
+            'group_photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WebP.',
+            'group_photo.max' => 'Ukuran foto maksimal 15 MB.',
+        ]);
+
+        $registration = SimaksiRegistration::findOrFail($id);
+        $previousPath = $registration->photoUrl() ? ($registration->gate_photo_path ?: $registration->group_photo_path) : null;
+        $hadPhoto = (bool) $previousPath;
+
+        try {
+            $path = $photoService->processAndStore(
+                $registration,
+                $request->file('group_photo'),
+                syncGatePhoto: (bool) $registration->gate_photo_path
+            );
+
+            AuditService::log(
+                action: $hadPhoto ? 'GROUP_PHOTO_REPLACED' : 'GROUP_PHOTO_UPLOADED_BY_STAFF',
+                entityType: 'SimaksiRegistration',
+                entityId: $registration->id,
+                description: ($hadPhoto ? 'Foto regu diganti' : 'Foto regu diunggah')." oleh petugas untuk {$registration->registration_code} ({$registration->leader_name}).",
+                reason: $request->input('reason'),
+                payload: [
+                    'code' => $registration->registration_code,
+                    'path' => $path,
+                    'previous_path' => $previousPath,
+                ]
+            );
+        } catch (\Throwable $e) {
+            report($e);
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gagal memproses foto regu. Pastikan berkas berupa foto JPG, PNG, atau WebP yang valid.',
+                ], 500);
+            }
+
+            return back()->with('error', 'Gagal memproses foto regu. Pastikan berkas berupa foto JPG, PNG, atau WebP yang valid.');
+        }
+
+        $message = $hadPhoto
+            ? "Foto regu {$registration->registration_code} berhasil diganti & dibubuhi watermark resmi."
+            : "Foto regu {$registration->registration_code} berhasil diunggah & dibubuhi watermark resmi.";
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'photo_url' => asset('storage/'.$path),
+                'uploaded_at' => $registration->fresh()->group_photo_uploaded_at?->translatedFormat('d M Y, H:i').' WIB',
+            ]);
+        }
+
+        return back()->with('success', $message);
     }
 
     /**

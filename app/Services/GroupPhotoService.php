@@ -16,8 +16,11 @@ class GroupPhotoService
 
     /**
      * Process, watermark, compress and store group photo for a registration.
+     *
+     * When replacing an existing photo, gate_photo_path is kept in sync if it
+     * pointed to the deleted file (or became missing), or when $syncGatePhoto is true.
      */
-    public function processAndStore(SimaksiRegistration $registration, UploadedFile $file): string
+    public function processAndStore(SimaksiRegistration $registration, UploadedFile $file, bool $syncGatePhoto = false): string
     {
         $filePath = $file->getRealPath();
         $mime = $file->getMimeType();
@@ -87,13 +90,11 @@ class GroupPhotoService
             Storage::disk($this->disk)->makeDirectory($dir);
         }
 
-        // Remove old group photo file if exists
-        if ($registration->group_photo_path && Storage::disk($this->disk)->exists($registration->group_photo_path)) {
-            Storage::disk($this->disk)->delete($registration->group_photo_path);
-        }
+        $oldGroupPath = $registration->group_photo_path;
+        $oldGatePath = $registration->gate_photo_path;
 
         $cleanCode = preg_replace('/[^A-Za-z0-9_-]/', '', $registration->registration_code);
-        $fileName = $cleanCode.'_'.time().'.webp';
+        $fileName = $cleanCode.'_'.time().'_'.Str::lower(Str::random(4)).'.webp';
         $relativeStoragePath = $dir.'/'.$fileName;
         $fullSavePath = Storage::disk($this->disk)->path($relativeStoragePath);
 
@@ -105,11 +106,27 @@ class GroupPhotoService
             throw new \RuntimeException('Gagal menyimpan berkas foto regu ke penyimpanan server.');
         }
 
-        // 6. Update registration record
-        $registration->update([
+        // 6. Keep gate_photo_path in sync so photoUrl() never points to a deleted file
+        $updates = [
             'group_photo_path' => $relativeStoragePath,
             'group_photo_uploaded_at' => $now,
-        ]);
+        ];
+
+        $gatePathWasSame = $oldGatePath && $oldGroupPath && $oldGatePath === $oldGroupPath;
+        $gatePathMissing = $oldGatePath && ! Storage::disk($this->disk)->exists($oldGatePath);
+        if ($syncGatePhoto || $gatePathWasSame || $gatePathMissing) {
+            $updates['gate_photo_path'] = $relativeStoragePath;
+        }
+
+        $registration->update($updates);
+
+        // 7. Remove old file(s) only after the new file is saved and DB is updated
+        if ($oldGroupPath && $oldGroupPath !== $relativeStoragePath && Storage::disk($this->disk)->exists($oldGroupPath)) {
+            Storage::disk($this->disk)->delete($oldGroupPath);
+        }
+        if ($syncGatePhoto && $oldGatePath && $oldGatePath !== $oldGroupPath && $oldGatePath !== $relativeStoragePath && Storage::disk($this->disk)->exists($oldGatePath)) {
+            Storage::disk($this->disk)->delete($oldGatePath);
+        }
 
         return $relativeStoragePath;
     }

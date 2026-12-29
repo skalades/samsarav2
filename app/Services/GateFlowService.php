@@ -41,9 +41,8 @@ class GateFlowService
         ?string $notes = null,
     ): SimaksiRegistration {
         if ($photo) {
-            // Simpan + watermark foto tim yang diambil Gatekeeper di gerbang
-            $path = $this->photoService->processAndStore($registration, $photo);
-            $registration->forceFill(['gate_photo_path' => $path])->save();
+            // Simpan + watermark foto tim yang diambil/diunggah Gatekeeper di gerbang
+            $this->photoService->processAndStore($registration, $photo, syncGatePhoto: true);
             $photoVerified = true;
         }
 

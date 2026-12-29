@@ -184,6 +184,47 @@
             </div>
           @endif
         </div>
+
+        <!-- Foto Regu Rombongan (SAR & Identifikasi Keselamatan) -->
+        @php $teamPhotoUrl = $registration->photoUrl(); @endphp
+        <div class="p-3.5 bg-raised border border-line rounded-xl text-xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-ink">
+              <x-ui.icon name="camera" class="w-4 h-4 text-brand shrink-0" />
+              <span class="text-[11px] font-bold uppercase tracking-wider">Foto Regu Rombongan</span>
+            </div>
+            <div class="flex items-center gap-2">
+              @if($teamPhotoUrl)
+                <x-ui.badge tone="success" size="xs" dot>Terunggah</x-ui.badge>
+              @else
+                <x-ui.badge tone="warning" size="xs">Belum Ada</x-ui.badge>
+              @endif
+              <x-ui.button variant="secondary" size="xs" icon="camera" onclick="document.getElementById('replaceGroupPhotoModal').classList.remove('hidden')">
+                {{ $teamPhotoUrl ? 'Ganti Foto' : 'Unggah Foto' }}
+              </x-ui.button>
+            </div>
+          </div>
+
+          @if($teamPhotoUrl)
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-1">
+              <a href="{{ $teamPhotoUrl }}" target="_blank" class="group relative block overflow-hidden rounded-lg border border-line-strong hover:border-brand bg-black transition shrink-0">
+                <img src="{{ $teamPhotoUrl }}" alt="Foto regu {{ $registration->registration_code }}" class="h-28 w-44 object-cover group-hover:opacity-90 transition">
+                <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[10px] text-white font-bold transition">
+                  Perbesar Foto
+                </div>
+              </a>
+              <div class="text-[11px] text-muted space-y-1.5 leading-relaxed">
+                <div>Diunggah: <strong class="text-ink">{{ $registration->group_photo_uploaded_at?->translatedFormat('d M Y, H:i').' WIB' ?? 'Tervalidasi' }}</strong></div>
+                <div>Digunakan sebagai dokumentasi resmi &amp; identifikasi visual SAR.</div>
+                <div class="text-[10px] text-subtle">Pengelola dapat mengganti foto kapan saja; sistem otomatis mengompres, memberi watermark resmi, dan mencatat perubahan di Audit Log.</div>
+              </div>
+            </div>
+          @else
+            <div class="p-2.5 bg-canvas border border-line-strong rounded-lg text-[11px] text-muted">
+              Rombongan belum memiliki foto regu. Anda dapat mengunggah dari file atau kamera sekarang, atau Gatekeeper akan melengkapi saat pemeriksaan naik.
+            </div>
+          @endif
+        </div>
       </div>
 
       <!-- Climber Members Manifest Table -->
@@ -524,6 +565,8 @@
   </div>
 
 </div>
+
+<x-management.group-photo-modal :registration="$registration" />
 
 @if(auth()->user()?->level() === \App\Models\User::ROLE_SUPERADMIN)
   <x-ui.modal id="deleteSimaksiModal" title="Hapus Permanen {{ $registration->registration_code }}" eyebrow="Otorisasi Superadmin" maxWidth="sm:max-w-md">

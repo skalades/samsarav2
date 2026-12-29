@@ -129,6 +129,11 @@ Route::prefix('management')->name('management.')->group(function () {
             Route::get('/reports/print', [ReportController::class, 'print'])->name('reports.print');
         });
 
+        // ---------------- KASIR & GATEKEEPER (BERSAMA) ----------------
+        Route::middleware('role:kasir,gatekeeper')->group(function () {
+            Route::post('/simaksi/{id}/group-photo', [SimaksiController::class, 'replaceGroupPhoto'])->name('simaksi.group_photo');
+        });
+
         // ---------------- GATEKEEPER ----------------
         Route::middleware('role:gatekeeper')->group(function () {
             Route::get('/gate', [GateCheckInController::class, 'index'])->name('gate.index');

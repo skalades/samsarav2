@@ -58,10 +58,10 @@
   </x-ui.card>
 
   {{-- 2. Foto tim --}}
-  <x-ui.card id="sectionPhoto" title="2 · Foto tim" subtitle="Cocokkan wajah dengan foto unggahan, atau ambil foto baru di gerbang" icon="camera">
+  <x-ui.card id="sectionPhoto" title="2 · Foto tim" subtitle="Cocokkan wajah dengan foto unggahan, ambil dari kamera, atau pilih dari file" icon="camera">
     <div id="photoRequiredNotice" class="hidden mb-3 flex items-center gap-2 rounded-xl bg-rose-500/10 ring-1 ring-rose-500/30 px-3 py-2 text-xs font-medium text-rose-200">
       <x-ui.icon name="alert" class="w-4 h-4 text-rose-400 shrink-0" />
-      <span>Foto tim wajib: centang "Foto unggahan sesuai" atau ambil foto baru.</span>
+      <span>Foto tim wajib: centang "Foto unggahan sesuai", ambil foto, atau pilih dari file.</span>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       @if($existingPhoto)
@@ -73,16 +73,30 @@
           </label>
         </div>
       @endif
-      <label class="relative flex flex-col items-center justify-center gap-2 min-h-[168px] rounded-xl border-2 border-dashed border-line-strong bg-canvas hover:border-brand/50 cursor-pointer overflow-hidden {{ $existingPhoto ? '' : 'sm:col-span-2' }}">
+      <div class="relative flex flex-col items-center justify-center gap-3 min-h-[180px] rounded-xl border-2 border-dashed border-line-strong bg-canvas hover:border-brand/50 overflow-hidden p-4 transition {{ $existingPhoto ? '' : 'sm:col-span-2' }}">
         <img id="teamPhotoPreview" class="hidden absolute inset-0 w-full h-full object-cover" alt="Pratinjau foto tim">
-        <span id="teamPhotoRetakeBadge" class="hidden absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-sm text-[11px] font-semibold text-white ring-1 ring-white/20 pointer-events-none">Ketuk untuk ganti</span>
-        <span id="teamPhotoPlaceholder" class="flex flex-col items-center gap-2 text-center px-4">
+        <div id="teamPhotoPlaceholder" class="flex flex-col items-center gap-1.5 text-center">
           <span class="w-12 h-12 rounded-2xl bg-brand/15 text-brand flex items-center justify-center"><x-ui.icon name="camera" class="w-6 h-6" /></span>
-          <span class="text-sm font-semibold text-ink">{{ $existingPhoto ? 'Ambil foto baru (opsional)' : 'Ambil foto tim' }}</span>
-          <span class="text-xs text-muted">Kamera ponsel akan terbuka</span>
-        </span>
-        <input type="file" name="team_photo" accept="image/*" capture="environment" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" onchange="previewTeamPhoto(this)">
-      </label>
+          <span class="text-sm font-semibold text-ink">{{ $existingPhoto ? 'Ganti foto tim (opsional)' : 'Ambil atau unggah foto tim' }}</span>
+          <span class="text-xs text-muted">Pilih langsung dari kamera atau berkas/galeri perangkat</span>
+        </div>
+        <div id="teamPhotoActions" class="relative z-10 flex flex-wrap items-center justify-center gap-2">
+          <label class="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl bg-brand hover:bg-brand/90 text-white text-xs font-semibold cursor-pointer shadow-sm active:scale-95 transition">
+            <x-ui.icon name="camera" class="w-4 h-4 shrink-0" />
+            <span>Ambil foto</span>
+            <input id="teamPhotoCameraInput" type="file" name="team_photo" data-team-photo-input accept="image/*" capture="environment" class="sr-only" onchange="previewTeamPhoto(this)">
+          </label>
+          <label class="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl bg-raised hover:bg-hover ring-1 ring-line-strong text-ink text-xs font-semibold cursor-pointer shadow-sm active:scale-95 transition">
+            <x-ui.icon name="file" class="w-4 h-4 text-brand shrink-0" />
+            <span>Pilih dari file</span>
+            <input id="teamPhotoFileInput" type="file" data-team-photo-input accept="image/jpeg,image/png,image/webp" class="sr-only" onchange="previewTeamPhoto(this)">
+          </label>
+        </div>
+        <div id="teamPhotoRetakeBar" class="hidden absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5">
+          <button type="button" onclick="document.getElementById('teamPhotoCameraInput')?.click()" class="px-2.5 py-1.5 rounded-lg bg-black/75 hover:bg-black/90 backdrop-blur-sm text-[11px] font-semibold text-white ring-1 ring-white/20 transition">Kamera</button>
+          <button type="button" onclick="document.getElementById('teamPhotoFileInput')?.click()" class="px-2.5 py-1.5 rounded-lg bg-black/75 hover:bg-black/90 backdrop-blur-sm text-[11px] font-semibold text-white ring-1 ring-white/20 transition">Dari file</button>
+        </div>
+      </div>
     </div>
   </x-ui.card>
 
@@ -171,13 +185,25 @@
   function previewTeamPhoto(input) {
     const file = input.files && input.files[0];
     if (!file) return;
+
+    // Pastikan hanya input yang aktif (kamera atau file) yang membawa name="team_photo"
+    document.querySelectorAll('[data-team-photo-input]').forEach((el) => {
+      if (el === input) {
+        el.setAttribute('name', 'team_photo');
+      } else {
+        el.removeAttribute('name');
+        el.value = '';
+      }
+    });
+
     if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
     previewObjectUrl = URL.createObjectURL(file);
     const img = document.getElementById('teamPhotoPreview');
     img.src = previewObjectUrl;
     img.classList.remove('hidden');
-    document.getElementById('teamPhotoPlaceholder').classList.add('hidden');
-    document.getElementById('teamPhotoRetakeBadge')?.classList.remove('hidden');
+    document.getElementById('teamPhotoPlaceholder')?.classList.add('hidden');
+    document.getElementById('teamPhotoActions')?.classList.add('hidden');
+    document.getElementById('teamPhotoRetakeBar')?.classList.remove('hidden');
     document.getElementById('photoRequiredNotice')?.classList.add('hidden');
   }
 
@@ -204,7 +230,7 @@
       return;
     }
 
-    const hasPhoto = document.querySelector('input[name="team_photo"]').files.length > 0
+    const hasPhoto = [...document.querySelectorAll('[data-team-photo-input]')].some(el => el.files && el.files.length > 0)
       || (document.querySelector('input[name="photo_verified"]')?.checked ?? false);
     if (!hasPhoto) {
       e.preventDefault();
